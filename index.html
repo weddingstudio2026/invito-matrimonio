@@ -1,343 +1,510 @@
 
+
 <!DOCTYPE html>
 <html lang="it">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Vincenzo &amp; Angela - 26 Maggio 2029</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vincenzo & Angela | 26 Maggio 2029</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:#f9eee9;
+  color:#705247;
+  font-family:Georgia,serif;
+}
+button{font-family:inherit}
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: Georgia, serif;
-      background: #fffaf5;
-      color: #80665b;
-      overflow-x: hidden;
-    }
+/* BUSTA */
+#envelope-screen{
+  position:fixed;
+  inset:0;
+  z-index:20;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#f5e5df;
+  overflow:hidden;
+  transition:opacity 1s ease;
+}
+.envelope-image{
+  position:absolute;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+.envelope-hint{
+  position:absolute;
+  bottom:12%;
+  padding:12px 25px;
+  border:1px solid #b88978;
+  border-radius:30px;
+  background:rgba(255,248,244,.88);
+  color:#805b4d;
+  letter-spacing:2px;
+  font-size:12px;
+  text-transform:uppercase;
+  cursor:pointer;
+  box-shadow:0 4px 18px #7d514533;
+}
+.envelope-hint:active{transform:scale(.96)}
 
-    /* =========================================
-       1. SCHERMATA BUSTA A TUTTO SCHERMO
-       ========================================= */
-    #envelope-screen {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      background: radial-gradient(circle at center, #f6e7e5 0%, #e7cfcc 100%);
-      cursor: pointer;
-      overflow: hidden;
-      transition: opacity 0.9s ease, transform 1.1s ease;
-    }
+/* CARTONCINO CHE EMERGE */
+.emerging-card{
+  position:absolute;
+  z-index:3;
+  bottom:13%;
+  left:50%;
+  width:min(78%,390px);
+  height:0;
+  overflow:hidden;
+  transform:translate(-50%,100%);
+  border-radius:5px;
+  background:linear-gradient(145deg,#fffaf5,#f4e3dc);
+  box-shadow:0 0 35px #58372c55;
+  text-align:center;
+}
+.opening .emerging-card{
+  animation:cardRise 2.3s ease forwards;
+}
+@keyframes cardRise{
+  0%{height:0;opacity:0;transform:translate(-50%,100%)}
+  35%{height:35vh;opacity:1}
+  100%{height:62vh;opacity:1;transform:translate(-50%,0)}
+}
+.card-preview{
+  padding:35px 15px;
+  color:#80594d;
+}
+.card-preview .monogram{font-size:20px;color:#b38b58}
+.card-preview h2{font-size:30px;font-weight:normal;font-style:italic}
+.card-preview p{letter-spacing:3px;font-size:12px}
 
-    /* Effetto rilievo / texture delicata sulla busta (sostituibile con un'immagine) */
-    #envelope-screen::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      opacity: 0.35;
-      background-image: radial-gradient(#ffffff 1px, transparent 1px),
-                        radial-gradient(#c9a79d 1px, #f2dfdc 1px);
-      background-size: 32px 32px;
-      background-position: 0 0, 16px 16px;
-      pointer-events: none;
-    }
+/* BAGLIORE */
+#gold-burst{
+  position:fixed;
+  z-index:30;
+  top:50%;
+  left:50%;
+  width:30px;
+  height:30px;
+  border-radius:50%;
+  pointer-events:none;
+  background:radial-gradient(circle,#fff 0%,#ffe8b5 30%,#d7a65b88 60%,transparent 75%);
+  transform:translate(-50%,-50%) scale(0);
+}
+#gold-burst.active{animation:burst 1.4s ease-out forwards}
+@keyframes burst{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}
+  35%{opacity:1;transform:translate(-50%,-50%) scale(12)}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(35)}
+}
 
-    /* Lembi diagonali della busta come nel video */
-    .flap {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.8s ease;
-    }
+/* SITO */
+#site{display:none;opacity:0;transition:opacity 1.2s}
+#site.visible{display:block;opacity:1}
 
-    /* Lembo superiore */
-    .flap-top {
-      background: linear-gradient(180deg, #eed8d5 0%, #e3c7c3 100%);
-      clip-path: polygon(0 0, 100% 0, 50% 53%);
-      filter: drop-shadow(0 6px 12px rgba(128, 95, 84, 0.18));
-      z-index: 3;
-    }
+/* COPERTINA LANTERNE */
+.hero{
+  min-height:100svh;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  color:#fff8ef;
+  overflow:hidden;
+  padding:45px 20px;
+}
+.hero-image{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.hero::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(#171b2b77,#171b2b88);
+}
+.hero-content{position:relative;z-index:2;width:100%}
+.hero-kicker{font-size:12px;letter-spacing:5px;text-transform:uppercase}
+.hero h1{
+  font-size:clamp(43px,10vw,76px);
+  font-weight:normal;
+  font-style:italic;
+  margin:25px 0;
+  text-shadow:0 3px 15px #0008;
+}
+.hero-date{font-size:15px;letter-spacing:5px}
+.scroll-note{
+  margin-top:55px;
+  font-size:11px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+}
 
-    /* Lembo sinistro */
-    .flap-left {
-      background: linear-gradient(135deg, #f3e0dd 0%, #e6ccc8 100%);
-      clip-path: polygon(0 0, 52% 50%, 0 100%);
-      box-shadow: inset -2px 0 8px rgba(128, 95, 84, 0.1);
-      z-index: 2;
-    }
+/* SEZIONI */
+.section{
+  padding:65px 22px;
+  text-align:center;
+  position:relative;
+  background:#fbf1eb;
+}
+.section:nth-child(even){background:#f4e5df}
+.kicker{
+  font-size:11px;
+  letter-spacing:4px;
+  text-transform:uppercase;
+  color:#a17c69;
+}
+.section h2{
+  font-size:clamp(30px,7vw,43px);
+  font-weight:normal;
+  font-style:italic;
+  margin:14px 0 22px;
+  color:#805c50;
+}
+.gold-line{
+  width:65px;height:1px;
+  background:#bd9a65;
+  margin:25px auto;
+}
+.intro{
+  max-width:480px;
+  margin:0 auto;
+  font-size:16px;
+  line-height:1.9;
+}
+.couple-photo{
+  display:block;
+  width:min(82%,330px);
+  height:390px;
+  object-fit:cover;
+  margin:30px auto;
+  border:7px solid #fffaf5;
+  box-shadow:0 8px 25px #76534525;
+}
+.date-large{
+  font-size:18px;
+  letter-spacing:4px;
+  color:#a17c69;
+}
 
-    /* Lembo destro */
-    .flap-right {
-      background: linear-gradient(225deg, #f3e0dd 0%, #e6ccc8 100%);
-      clip-path: polygon(100% 0, 100% 100%, 48% 50%);
-      z-index: 2;
-    }
+/* COUNTDOWN */
+.countdown{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin:30px auto 0;
+}
+.time-box{
+  min-width:65px;
+  padding:15px 9px;
+  border:1px solid #c9aa8a;
+  border-radius:5px;
+  background:#fff9f5;
+}
+.time-box strong{display:block;font-size:25px;font-weight:normal}
+.time-box span{font-size:10px;letter-spacing:1px}
 
-    /* Lembo inferiore */
-    .flap-bottom {
-      background: linear-gradient(0deg, #ebd2cf 0%, #f5e5e2 100%);
-      clip-path: polygon(0 100%, 50% 47%, 100% 100%);
-      filter: drop-shadow(0 -4px 10px rgba(128, 95, 84, 0.12));
-      z-index: 2;
-    }
+/* CERIMONIA */
+.church-photo{
+  width:min(100%,430px);
+  height:260px;
+  object-fit:cover;
+  margin:20px auto;
+  border-radius:4px;
+  box-shadow:0 8px 25px #76534525;
+}
+.address{font-size:15px;line-height:1.8}
+.map-link{
+  display:inline-block;
+  margin-top:18px;
+  padding:12px 24px;
+  border:1px solid #a77c68;
+  border-radius:30px;
+  color:#805b4d;
+  text-decoration:none;
+  font-size:13px;
+  letter-spacing:1px;
+}
 
-    /* Sigillo in ceralacca al centro */
-    .wax-seal-wrapper {
-      position: relative;
-      z-index: 10;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      transition: transform 0.5s ease, opacity 0.4s ease;
-    }
+/* RICEVIMENTO E SERVIZI */
+.placeholder{
+  max-width:430px;
+  margin:auto;
+  padding:22px;
+  border:1px dashed #c5a18e;
+  line-height:1.8;
+  font-size:14px;
+}
+.info-columns{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:28px;
+  max-width:650px;
+  margin:35px auto 0;
+}
+.info-item{
+  border-top:1px solid #d5b9a8;
+  padding:25px 12px;
+}
+.info-item h3{
+  font-size:26px;
+  font-weight:normal;
+  font-style:italic;
+  margin:5px 0 12px;
+}
+.info-item p{font-size:14px;line-height:1.7}
+.disabled-link{
+  display:inline-block;
+  padding:11px 22px;
+  border:1px solid #c9aa8a;
+  border-radius:30px;
+  color:#96776a;
+  font-size:13px;
+}
 
-    .wax-seal {
-      width: 112px;
-      height: 112px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #f7ece8 0%, #e4ccc6 65%, #cfaea7 100%);
-      box-shadow:
-        0 10px 25px rgba(112, 82, 72, 0.28),
-        inset 0 2px 5px rgba(255, 255, 255, 0.8),
-        inset 0 -4px 8px rgba(145, 110, 102, 0.35);
-      border: 4px solid rgba(255, 250, 248, 0.65);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      animation: pulseSeal 2.6s infinite ease-in-out;
-    }
+/* FINALE */
+footer{
+  padding:55px 20px;
+  text-align:center;
+  background:#e9d3ca;
+  color:#805b4d;
+}
+footer h2{font-size:32px;font-style:italic;font-weight:normal}
+footer p{font-size:13px;letter-spacing:2px}
 
-    .wax-seal-inner {
-      width: 82px;
-      height: 82px;
-      border-radius: 50%;
-      border: 1px solid rgba(163, 128, 116, 0.45);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      font-style: italic;
-      font-size: 22px;
-      letter-spacing: 1px;
-      color: #8f6f63;
-      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
-    }
-
-    .tap-text {
-      margin-top: 22px;
-      font-size: 13px;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: #8f6f63;
-      background: rgba(255, 250, 248, 0.65);
-      padding: 6px 14px;
-      border-radius: 20px;
-    }
-
-    @keyframes pulseSeal {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.04); }
-    }
-
-    /* =========================================
-       2. BAGLIORE DORATO ALL'APERTURA (COME VIDEO)
-       ========================================= */
-    #gold-burst {
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      width: 120px;
-      height: 120px;
-      transform: translate(-50%, -50%) scale(0);
-      border-radius: 50%;
-      background: radial-gradient(
-        circle,
-        rgba(255, 255, 255, 1) 0%,
-        rgba(255, 236, 179, 0.95) 30%,
-        rgba(232, 195, 125, 0.6) 60%,
-        rgba(255, 250, 245, 0) 75%
-      );
-      z-index: 150;
-      pointer-events: none;
-      opacity: 0;
-    }
-
-    /* Classi attivate al click */
-    #envelope-screen.opening .wax-seal-wrapper {
-      transform: scale(0.7);
-      opacity: 0;
-    }
-
-    #envelope-screen.opening .flap-top {
-      transform: translateY(-35%) scaleY(0.4);
-      opacity: 0;
-    }
-
-    #envelope-screen.opening {
-      opacity: 0;
-      transform: scale(1.06);
-      pointer-events: none;
-    }
-
-    #gold-burst.animate-burst {
-      animation: burstLight 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    @keyframes burstLight {
-      0% {
-        opacity: 0;
-        transform: translate(-50%, -50%) scale(0.2);
-      }
-      40% {
-        opacity: 1;
-        transform: translate(-50%, -50%) scale(12);
-      }
-      100% {
-        opacity: 0;
-        transform: translate(-50%, -50%) scale(22);
-      }
-    }
-
-    /* =========================================
-       3. CONTENUTO DELL'INVITO (DOPO APERTURA)
-       ========================================= */
-    #invitation {
-      min-height: 100vh;
-      padding: 60px 20px;
-      text-align: center;
-      background: radial-gradient(circle, #fffaf5 0%, #f5e9e6 85%);
-      opacity: 0;
-      transform: translateY(15px);
-      transition: opacity 1s ease 0.35s, transform 1s ease 0.35s;
-    }
-
-    #invitation.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .subtitle {
-      font-size: 11px;
-      letter-spacing: 4px;
-      color: #a88b79;
-      text-transform: uppercase;
-    }
-
-    h1 {
-      font-size: clamp(38px, 8vw, 65px);
-      font-weight: normal;
-      margin: 18px 0;
-      color: #8d6c5e;
-    }
-
-    .couple-photo {
-      width: min(82%, 300px);
-      max-height: 360px;
-      object-fit: cover;
-      border-radius: 8px;
-      margin: 22px auto;
-      display: block;
-      box-shadow: 0 10px 28px rgba(155, 119, 99, 0.22);
-    }
-
-    .gold-line {
-      width: 65px;
-      height: 1px;
-      background: #c6a56d;
-      margin: 28px auto;
-    }
-
-    .story-text {
-      max-width: 480px;
-      margin: 0 auto;
-      line-height: 1.8;
-      font-size: 16px;
-    }
-
-    .date {
-      letter-spacing: 3px;
-      font-size: 13px;
-      color: #a88b79;
-      margin-top: 25px;
-    }
-  </style>
+@media(min-width:650px){
+  .info-columns{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-height:650px){
+  .envelope-hint{bottom:5%}
+}
+</style>
 </head>
 
 <body>
 
-  <!-- BAGLIORE DORATO -->
-  <div id="gold-burst"></div>
+<!-- BUSTA -->
+<div id="envelope-screen">
+  <img class="envelope-image"
+       src="07155BB3-C269-48D6-8450-FADD5DDF4B9D.png"
+       alt="Busta rosa cipria con sigillo V e A">
 
-  <!-- BUSTA INIZIALE -->
-  <div id="envelope-screen" onclick="openInvitation()">
-    <div class="flap flap-left"></div>
-    <div class="flap flap-right"></div>
-    <div class="flap flap-bottom"></div>
-    <div class="flap flap-top"></div>
+  <button class="envelope-hint" onclick="openInvitation()">
+    Tocca per aprire
+  </button>
 
-    <div class="wax-seal-wrapper">
-      <div class="wax-seal">
-        <div class="wax-seal-inner">V &amp; A</div>
-      </div>
-      <div class="tap-text">Tocca per aprire</div>
+  <div class="emerging-card">
+    <div class="card-preview">
+      <div class="monogram">V & A</div>
+      <p>IL NOSTRO MATRIMONIO</p>
+      <h2>Vincenzo & Angela</h2>
+      <div class="gold-line"></div>
+      <p>26 MAGGIO 2029</p>
     </div>
   </div>
+</div>
 
-  <!-- INVITO PRINCIPALE -->
-  <main id="invitation">
-    <p class="subtitle">Una giornata speciale</p>
-    <h1>Vincenzo &amp; Angela</h1>
-    <p class="subtitle">26 maggio 2029</p>
+<div id="gold-burst"></div>
 
-    <img src="IMG_4805.jpeg" alt="Vincenzo e Angela" class="couple-photo">
+<!-- INVITO -->
+<main id="site">
 
-    <div class="gold-line"></div>
+  <!-- COPERTINA -->
+  <section class="hero">
+    <img class="hero-image"
+         src="IMG_ 5245.jpeg"
+         alt="Cielo notturno con lanterne">
+    <div class="hero-content">
+      <p class="hero-kicker">Il nostro matrimonio</p>
+      <h1>Vincenzo<br>& Angela</h1>
+      <p class="hero-date">26 MAGGIO 2029</p>
+      <p class="scroll-note">Con gioia vi invitiamo a scoprire il nostro giorno</p>
+      <div>⌄</div>
+    </div>
+  </section>
 
-    <p class="story-text">
-      Abbiamo una storia da raccontarvi...<br>
+  <!-- PRESENTAZIONE -->
+  <section class="section">
+    <p class="kicker">Una giornata speciale</p>
+    <h2>Finalmente insieme</h2>
+
+    <img class="couple-photo"
+         src="IMG_4805.jpeg"
+         alt="Vincenzo e Angela">
+
+    <p class="intro">
+      Ci sono momenti che diventano ricordi per tutta la vita.
       Con immensa gioia desideriamo condividere con voi
-      il giorno più importante della nostra vita.
+      il giorno più importante della nostra storia.
+      <br><br>
+      Saremo felici di avervi accanto per festeggiare
+      questo nuovo capitolo insieme.
     </p>
 
-    <p class="date">26 MAGGIO 2029</p>
-
     <div class="gold-line"></div>
+    <p class="date-large">26 · 05 · 2029</p>
+  </section>
 
-    <p>Non vediamo l'ora di festeggiare insieme a voi!</p>
-  </main>
+  <!-- COUNTDOWN -->
+  <section class="section">
+    <p class="kicker">Il conto alla rovescia</p>
+    <h2>Il grande giorno si avvicina</h2>
 
-  <script>
-    let isOpened = false;
+    <div class="countdown">
+      <div class="time-box"><strong id="days">--</strong><span>GIORNI</span></div>
+      <div class="time-box"><strong id="hours">--</strong><span>ORE</span></div>
+      <div class="time-box"><strong id="minutes">--</strong><span>MINUTI</span></div>
+      <div class="time-box"><strong id="seconds">--</strong><span>SECONDI</span></div>
+    </div>
+  </section>
 
-    function openInvitation() {
-      if (isOpened) return;
-      isOpened = true;
+  <!-- CERIMONIA -->
+  <section class="section">
+    <p class="kicker">Il momento più importante</p>
+    <h2>La cerimonia</h2>
 
-      const envelope = document.getElementById("envelope-screen");
-      const burst = document.getElementById("gold-burst");
-      const invitation = document.getElementById("invitation");
+    <img class="church-photo"
+         src="7F367A55-BBA0-4DE4-B357-BC91F3653909.png"
+         alt="Chiesa di Santa Croce a Casapesenna">
 
-      // 1. Avvia il bagliore dorato e l'apertura della busta
-      burst.classList.add("animate-burst");
-      envelope.classList.add("opening");
+    <h3 style="font-size:23px;font-weight:normal">Chiesa di Santa Croce</h3>
 
-      // 2. Mostra gradualmente l'invito sotto
-      invitation.classList.add("visible");
+    <p class="address">
+      Via Agostino Petrillo 30<br>
+      81030 Casapesenna (CE)
+    </p>
 
-      // 3. Rimuove completamente la busta dopo la dissolvenza
-      setTimeout(() => {
-        envelope.style.display = "none";
-      }, 1100);
-    }
-  </script>
+    <a class="map-link"
+       href="https://www.google.com/maps/search/?api=1&query=Chiesa+di+Santa+Croce%2C+Via+Agostino+Petrillo+30%2C+Casapesenna"
+       target="_blank" rel="noopener">
+      ♧ Apri su Google Maps
+    </a>
+  </section>
+
+  <!-- RICEVIMENTO -->
+  <section class="section">
+    <p class="kicker">Continuiamo a festeggiare</p>
+    <h2>Il ricevimento</h2>
+
+    <div class="placeholder">
+      La location del ricevimento è ancora in fase
+      di definizione.
+      <br>
+      Vi comunicheremo presto tutti i dettagli!
+    </div>
+  </section>
+
+  <!-- CONDIVISIONE E RSVP -->
+  <section class="section">
+    <p class="kicker">Condividiamo la felicità</p>
+    <h2>Un giorno da ricordare</h2>
+
+    <div class="info-columns">
+
+      <div class="info-item">
+        <h3>Le nostre foto</h3>
+        <p>
+          Ci piacerebbe raccogliere anche i vostri
+          scatti e i vostri ricordi della giornata.
+        </p>
+        <span class="disabled-link">QR code in arrivo</span>
+      </div>
+
+      <div class="info-item">
+        <h3>Conferma la presenza</h3>
+        <p>
+          Vi comunicheremo qui le modalità
+          per confermare la vostra partecipazione.
+        </p>
+        <span class="disabled-link">RSVP in arrivo</span>
+      </div>
+
+      <div class="info-item">
+        <h3>Grazie di cuore</h3>
+        <p>
+          Il regalo più bello sarà condividere
+          con voi questa giornata speciale.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <h2>Vincenzo & Angela</h2>
+    <div class="gold-line"></div>
+    <p>26 MAGGIO 2029</p>
+    <p>VI ASPETTIAMO!</p>
+  </footer>
+
+</main>
+
+<script>
+let opened = false;
+
+function openInvitation(){
+  if(opened) return;
+  opened = true;
+
+  const envelope = document.getElementById("envelope-screen");
+  const burst = document.getElementById("gold-burst");
+  const site = document.getElementById("site");
+
+  envelope.classList.add("opening");
+  burst.classList.add("active");
+
+  setTimeout(()=>{
+    envelope.style.opacity = "0";
+  },1900);
+
+  setTimeout(()=>{
+    envelope.style.display = "none";
+    site.style.display = "block";
+
+    requestAnimationFrame(()=>{
+      site.classList.add("visible");
+    });
+  },2700);
+}
+
+/* COUNTDOWN AL 26 MAGGIO 2029 */
+function updateCountdown(){
+  const target = new Date(2029,4,26,0,0,0).getTime();
+  const now = new Date().getTime();
+  const distance = target-now;
+
+  if(distance <= 0){
+    document.getElementById("days").textContent = "0";
+    document.getElementById("hours").textContent = "0";
+    document.getElementById("minutes").textContent = "0";
+    document.getElementById("seconds").textContent = "0";
+    return;
+  }
+
+  const days = Math.floor(distance/(1000*60*60*24));
+  const hours = Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+  const minutes = Math.floor((distance%(1000*60*60))/(1000*60));
+  const seconds = Math.floor((distance%(1000*60))/1000);
+
+  document.getElementById("days").textContent = days;
+  document.getElementById("hours").textContent = hours;
+  document.getElementById("minutes").textContent = minutes;
+  document.getElementById("seconds").textContent = seconds;
+}
+
+updateCountdown();
+setInterval(updateCountdown,1000);
+</script>
 
 </body>
 </html>
