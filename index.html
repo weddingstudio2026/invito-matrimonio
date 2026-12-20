@@ -37,11 +37,12 @@ button{font-family:inherit}
 }
 .envelope-hint{
   position:absolute;
+  z-index:5;
   bottom:12%;
   padding:12px 25px;
   border:1px solid #b88978;
   border-radius:30px;
-  background:rgba(255,248,244,.88);
+  background:rgba(255,248,244,.9);
   color:#805b4d;
   letter-spacing:2px;
   font-size:12px;
@@ -49,38 +50,97 @@ button{font-family:inherit}
   cursor:pointer;
   box-shadow:0 4px 18px #7d514533;
 }
-.envelope-hint:active{transform:scale(.96)}
 
-/* CARTONCINO CHE EMERGE */
+/* CARTONCINO DECORATO */
 .emerging-card{
   position:absolute;
   z-index:3;
-  bottom:13%;
+  bottom:9%;
   left:50%;
-  width:min(78%,390px);
+  width:min(84%,400px);
   height:0;
   overflow:hidden;
   transform:translate(-50%,100%);
-  border-radius:5px;
-  background:linear-gradient(145deg,#fffaf5,#f4e3dc);
-  box-shadow:0 0 35px #58372c55;
+  border:1px solid #c5a36d;
+  border-radius:3px;
+  background:
+    radial-gradient(ellipse at top,#fffdf9 0%,#f8eee5 75%,#f0dfd5 100%);
+  box-shadow:0 12px 40px #49302455;
   text-align:center;
 }
+.emerging-card::before{
+  content:"";
+  position:absolute;
+  inset:10px;
+  border:1px solid #c5a36d;
+  pointer-events:none;
+}
 .opening .emerging-card{
-  animation:cardRise 2.3s ease forwards;
+  animation:cardRise 2.5s cubic-bezier(.22,.75,.25,1) forwards;
 }
 @keyframes cardRise{
-  0%{height:0;opacity:0;transform:translate(-50%,100%)}
-  35%{height:35vh;opacity:1}
-  100%{height:62vh;opacity:1;transform:translate(-50%,0)}
+  0%{
+    height:0;
+    opacity:0;
+    transform:translate(-50%,100%) rotateX(12deg);
+  }
+  35%{
+    height:38vh;
+    opacity:1;
+  }
+  100%{
+    height:66vh;
+    opacity:1;
+    transform:translate(-50%,0) rotateX(0);
+  }
 }
 .card-preview{
-  padding:35px 15px;
+  position:relative;
+  z-index:1;
+  padding:65px 22px 30px;
   color:#80594d;
 }
-.card-preview .monogram{font-size:20px;color:#b38b58}
-.card-preview h2{font-size:30px;font-weight:normal;font-style:italic}
-.card-preview p{letter-spacing:3px;font-size:12px}
+.card-preview .ornament{
+  color:#b99761;
+  font-size:20px;
+  letter-spacing:5px;
+  margin-bottom:22px;
+}
+.card-preview .monogram{
+  font-size:32px;
+  color:#b18b55;
+  margin-bottom:15px;
+}
+.card-preview .small-text{
+  font-size:10px;
+  letter-spacing:4px;
+  text-transform:uppercase;
+}
+.card-preview h2{
+  font-size:clamp(27px,7vw,37px);
+  font-weight:normal;
+  font-style:italic;
+  color:#80594d;
+  margin:22px 0;
+}
+.card-preview .gold-line{
+  width:55px;
+  height:1px;
+  background:#b99761;
+  margin:22px auto;
+}
+.card-preview .date{
+  font-size:13px;
+  letter-spacing:4px;
+  color:#a17c69;
+  margin-top:20px;
+}
+.card-preview .bottom-ornament{
+  margin-top:30px;
+  color:#b99761;
+  font-size:20px;
+  letter-spacing:5px;
+}
 
 /* BAGLIORE */
 #gold-burst{
@@ -95,7 +155,9 @@ button{font-family:inherit}
   background:radial-gradient(circle,#fff 0%,#ffe8b5 30%,#d7a65b88 60%,transparent 75%);
   transform:translate(-50%,-50%) scale(0);
 }
-#gold-burst.active{animation:burst 1.4s ease-out forwards}
+#gold-burst.active{
+  animation:burst 1.4s ease-out forwards;
+}
 @keyframes burst{
   0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}
   35%{opacity:1;transform:translate(-50%,-50%) scale(12)}
@@ -103,8 +165,15 @@ button{font-family:inherit}
 }
 
 /* SITO */
-#site{display:none;opacity:0;transition:opacity 1.2s}
-#site.visible{display:block;opacity:1}
+#site{
+  display:none;
+  opacity:0;
+  transition:opacity 1.2s;
+}
+#site.visible{
+  display:block;
+  opacity:1;
+}
 
 /* COPERTINA LANTERNE */
 .hero{
@@ -129,10 +198,18 @@ button{font-family:inherit}
   content:"";
   position:absolute;
   inset:0;
-  background:linear-gradient(#171b2b77,#171b2b88);
+  background:linear-gradient(#171b2b66,#171b2b99);
 }
-.hero-content{position:relative;z-index:2;width:100%}
-.hero-kicker{font-size:12px;letter-spacing:5px;text-transform:uppercase}
+.hero-content{
+  position:relative;
+  z-index:2;
+  width:100%;
+}
+.hero-kicker{
+  font-size:12px;
+  letter-spacing:5px;
+  text-transform:uppercase;
+}
 .hero h1{
   font-size:clamp(43px,10vw,76px);
   font-weight:normal;
@@ -140,7 +217,10 @@ button{font-family:inherit}
   margin:25px 0;
   text-shadow:0 3px 15px #0008;
 }
-.hero-date{font-size:15px;letter-spacing:5px}
+.hero-date{
+  font-size:15px;
+  letter-spacing:5px;
+}
 .scroll-note{
   margin-top:55px;
   font-size:11px;
@@ -155,7 +235,9 @@ button{font-family:inherit}
   position:relative;
   background:#fbf1eb;
 }
-.section:nth-child(even){background:#f4e5df}
+.section:nth-child(even){
+  background:#f4e5df;
+}
 .kicker{
   font-size:11px;
   letter-spacing:4px;
@@ -170,7 +252,8 @@ button{font-family:inherit}
   color:#805c50;
 }
 .gold-line{
-  width:65px;height:1px;
+  width:65px;
+  height:1px;
   background:#bd9a65;
   margin:25px auto;
 }
@@ -180,7 +263,7 @@ button{font-family:inherit}
   font-size:16px;
   line-height:1.9;
 }
-..couple-photo{
+.couple-photo{
   display:block;
   width:min(82%,330px);
   height:auto;
@@ -210,8 +293,15 @@ button{font-family:inherit}
   border-radius:5px;
   background:#fff9f5;
 }
-.time-box strong{display:block;font-size:25px;font-weight:normal}
-.time-box span{font-size:10px;letter-spacing:1px}
+.time-box strong{
+  display:block;
+  font-size:25px;
+  font-weight:normal;
+}
+.time-box span{
+  font-size:10px;
+  letter-spacing:1px;
+}
 
 /* CERIMONIA */
 .church-photo{
@@ -223,8 +313,10 @@ button{font-family:inherit}
   border-radius:4px;
   box-shadow:0 8px 25px #76534525;
 }
+.address{
+  font-size:15px;
+  line-height:1.8;
 }
-.address{font-size:15px;line-height:1.8}
 .map-link{
   display:inline-block;
   margin-top:18px;
@@ -263,7 +355,10 @@ button{font-family:inherit}
   font-style:italic;
   margin:5px 0 12px;
 }
-.info-item p{font-size:14px;line-height:1.7}
+.info-item p{
+  font-size:14px;
+  line-height:1.7;
+}
 .disabled-link{
   display:inline-block;
   padding:11px 22px;
@@ -280,14 +375,24 @@ footer{
   background:#e9d3ca;
   color:#805b4d;
 }
-footer h2{font-size:32px;font-style:italic;font-weight:normal}
-footer p{font-size:13px;letter-spacing:2px}
+footer h2{
+  font-size:32px;
+  font-style:italic;
+  font-weight:normal;
+}
+footer p{
+  font-size:13px;
+  letter-spacing:2px;
+}
 
 @media(min-width:650px){
-  .info-columns{grid-template-columns:repeat(3,1fr)}
+  .info-columns{
+    grid-template-columns:repeat(3,1fr);
+  }
 }
 @media(max-height:650px){
   .envelope-hint{bottom:5%}
+  .card-preview{padding-top:45px}
 }
 </style>
 </head>
@@ -296,6 +401,7 @@ footer p{font-size:13px;letter-spacing:2px}
 
 <!-- BUSTA -->
 <div id="envelope-screen">
+
   <img class="envelope-image"
        src="07155BB3-C269-48D6-8450-FADD5DDF4B9D.png"
        alt="Busta rosa cipria con sigillo V e A">
@@ -306,13 +412,26 @@ footer p{font-size:13px;letter-spacing:2px}
 
   <div class="emerging-card">
     <div class="card-preview">
+
+      <div class="ornament">✧ ❀ ✧</div>
+
       <div class="monogram">V & A</div>
-      <p>IL NOSTRO MATRIMONIO</p>
-      <h2>Vincenzo & Angela</h2>
+
+      <p class="small-text">Con grande gioia vi invitano</p>
+
+      <h2>Vincenzo<br>& Angela</h2>
+
       <div class="gold-line"></div>
-      <p>26 MAGGIO 2029</p>
+
+      <p class="small-text">Al loro matrimonio</p>
+
+      <p class="date">26 MAGGIO 2029</p>
+
+      <div class="bottom-ornament">❀ ✧ ❀</div>
+
     </div>
   </div>
+
 </div>
 
 <div id="gold-burst"></div>
@@ -322,21 +441,33 @@ footer p{font-size:13px;letter-spacing:2px}
 
   <!-- COPERTINA -->
   <section class="hero">
+
     <img class="hero-image"
          src="IMG_5245.jpeg"
          alt="Cielo notturno con lanterne">
+
     <div class="hero-content">
+
       <p class="hero-kicker">Il nostro matrimonio</p>
+
       <h1>Vincenzo<br>& Angela</h1>
+
       <p class="hero-date">26 MAGGIO 2029</p>
-      <p class="scroll-note">Con gioia vi invitiamo a scoprire il nostro giorno</p>
+
+      <p class="scroll-note">
+        Con gioia vi invitiamo a scoprire il nostro giorno
+      </p>
+
       <div>⌄</div>
+
     </div>
   </section>
 
   <!-- PRESENTAZIONE -->
   <section class="section">
+
     <p class="kicker">Una giornata speciale</p>
+
     <h2>Finalmente insieme</h2>
 
     <img class="couple-photo"
@@ -353,32 +484,58 @@ footer p{font-size:13px;letter-spacing:2px}
     </p>
 
     <div class="gold-line"></div>
+
     <p class="date-large">26 · 05 · 2029</p>
+
   </section>
 
   <!-- COUNTDOWN -->
   <section class="section">
+
     <p class="kicker">Il conto alla rovescia</p>
+
     <h2>Il grande giorno si avvicina</h2>
 
     <div class="countdown">
-      <div class="time-box"><strong id="days">--</strong><span>GIORNI</span></div>
-      <div class="time-box"><strong id="hours">--</strong><span>ORE</span></div>
-      <div class="time-box"><strong id="minutes">--</strong><span>MINUTI</span></div>
-      <div class="time-box"><strong id="seconds">--</strong><span>SECONDI</span></div>
+
+      <div class="time-box">
+        <strong id="days">--</strong>
+        <span>GIORNI</span>
+      </div>
+
+      <div class="time-box">
+        <strong id="hours">--</strong>
+        <span>ORE</span>
+      </div>
+
+      <div class="time-box">
+        <strong id="minutes">--</strong>
+        <span>MINUTI</span>
+      </div>
+
+      <div class="time-box">
+        <strong id="seconds">--</strong>
+        <span>SECONDI</span>
+      </div>
+
     </div>
+
   </section>
 
   <!-- CERIMONIA -->
   <section class="section">
+
     <p class="kicker">Il momento più importante</p>
+
     <h2>La cerimonia</h2>
 
     <img class="church-photo"
          src="7F367A55-BBA0-4DE4-B357-BC91F3653909.png"
          alt="Chiesa di Santa Croce a Casapesenna">
 
-    <h3 style="font-size:23px;font-weight:normal">Chiesa di Santa Croce</h3>
+    <h3 style="font-size:23px;font-weight:normal">
+      Chiesa di Santa Croce
+    </h3>
 
     <p class="address">
       Via Agostino Petrillo 30<br>
@@ -390,11 +547,14 @@ footer p{font-size:13px;letter-spacing:2px}
        target="_blank" rel="noopener">
       ♧ Apri su Google Maps
     </a>
+
   </section>
 
   <!-- RICEVIMENTO -->
   <section class="section">
+
     <p class="kicker">Continuiamo a festeggiare</p>
+
     <h2>Il ricevimento</h2>
 
     <div class="placeholder">
@@ -403,49 +563,70 @@ footer p{font-size:13px;letter-spacing:2px}
       <br>
       Vi comunicheremo presto tutti i dettagli!
     </div>
+
   </section>
 
   <!-- CONDIVISIONE E RSVP -->
   <section class="section">
+
     <p class="kicker">Condividiamo la felicità</p>
+
     <h2>Un giorno da ricordare</h2>
 
     <div class="info-columns">
 
       <div class="info-item">
+
         <h3>Le nostre foto</h3>
+
         <p>
           Ci piacerebbe raccogliere anche i vostri
           scatti e i vostri ricordi della giornata.
         </p>
+
         <span class="disabled-link">QR code in arrivo</span>
+
       </div>
 
       <div class="info-item">
+
         <h3>Conferma la presenza</h3>
+
         <p>
           Vi comunicheremo qui le modalità
           per confermare la vostra partecipazione.
         </p>
+
         <span class="disabled-link">RSVP in arrivo</span>
+
       </div>
 
       <div class="info-item">
+
         <h3>Grazie di cuore</h3>
+
         <p>
           Il regalo più bello sarà condividere
           con voi questa giornata speciale.
         </p>
+
       </div>
 
     </div>
+
   </section>
 
+  <!-- FINALE -->
   <footer>
+
     <h2>Vincenzo & Angela</h2>
+
     <div class="gold-line"></div>
+
     <p>26 MAGGIO 2029</p>
+
     <p>VI ASPETTIAMO!</p>
+
   </footer>
 
 </main>
@@ -454,7 +635,9 @@ footer p{font-size:13px;letter-spacing:2px}
 let opened = false;
 
 function openInvitation(){
+
   if(opened) return;
+
   opened = true;
 
   const envelope = document.getElementById("envelope-screen");
@@ -466,7 +649,7 @@ function openInvitation(){
 
   setTimeout(()=>{
     envelope.style.opacity = "0";
-  },1900);
+  },2100);
 
   setTimeout(()=>{
     envelope.style.display = "none";
@@ -475,27 +658,40 @@ function openInvitation(){
     requestAnimationFrame(()=>{
       site.classList.add("visible");
     });
-  },2700);
+
+  },2900);
 }
 
 /* COUNTDOWN AL 26 MAGGIO 2029 */
 function updateCountdown(){
+
   const target = new Date(2029,4,26,0,0,0).getTime();
   const now = new Date().getTime();
   const distance = target-now;
 
   if(distance <= 0){
+
     document.getElementById("days").textContent = "0";
     document.getElementById("hours").textContent = "0";
     document.getElementById("minutes").textContent = "0";
     document.getElementById("seconds").textContent = "0";
+
     return;
   }
 
   const days = Math.floor(distance/(1000*60*60*24));
-  const hours = Math.floor((distance%(1000*60*60*24))/(1000*60*60));
-  const minutes = Math.floor((distance%(1000*60*60))/(1000*60));
-  const seconds = Math.floor((distance%(1000*60))/1000);
+
+  const hours = Math.floor(
+    (distance%(1000*60*60*24))/(1000*60*60)
+  );
+
+  const minutes = Math.floor(
+    (distance%(1000*60*60))/(1000*60)
+  );
+
+  const seconds = Math.floor(
+    (distance%(1000*60))/1000
+  );
 
   document.getElementById("days").textContent = days;
   document.getElementById("hours").textContent = hours;
