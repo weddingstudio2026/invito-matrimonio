@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="it">
 <head>
@@ -15,7 +14,7 @@ body{
   color:#705247;
   font-family:Georgia,serif;
 }
-button{font-family:inherit}
+button,input,select,textarea{font:inherit}
 
 /* BUSTA */
 #envelope-screen{
@@ -27,6 +26,7 @@ button{font-family:inherit}
   justify-content:center;
   background:#f5e5df;
   overflow:hidden;
+  perspective:1200px;
   transition:opacity 1s ease;
 }
 .envelope-image{
@@ -34,27 +34,27 @@ button{font-family:inherit}
   width:100%;
   height:100%;
   object-fit:contain;
+  transition:transform 2.2s ease,filter 2s ease;
 }
 .envelope-hint{
   position:absolute;
-  z-index:5;
+  z-index:8;
   bottom:12%;
-  padding:12px 25px;
+  padding:13px 27px;
   border:1px solid #b88978;
   border-radius:30px;
-  background:rgba(255,248,244,.9);
+  background:rgba(255,248,244,.94);
   color:#805b4d;
   letter-spacing:2px;
   font-size:12px;
   text-transform:uppercase;
   cursor:pointer;
   box-shadow:0 4px 18px #7d514533;
+  transition:opacity .5s;
 }
-
-/* CARTONCINO DECORATO */
 .emerging-card{
   position:absolute;
-  z-index:3;
+  z-index:4;
   bottom:9%;
   left:50%;
   width:min(84%,400px);
@@ -63,8 +63,7 @@ button{font-family:inherit}
   transform:translate(-50%,100%);
   border:1px solid #c5a36d;
   border-radius:3px;
-  background:
-    radial-gradient(ellipse at top,#fffdf9 0%,#f8eee5 75%,#f0dfd5 100%);
+  background:radial-gradient(ellipse at top,#fffdf9,#f8eee5 75%,#f0dfd5);
   box-shadow:0 12px 40px #49302455;
   text-align:center;
 }
@@ -76,18 +75,20 @@ button{font-family:inherit}
   pointer-events:none;
 }
 .opening .emerging-card{
-  animation:cardRise 2.5s cubic-bezier(.22,.75,.25,1) forwards;
+  animation:cardRise 2.7s cubic-bezier(.22,.75,.25,1) forwards;
 }
+.opening .envelope-image{
+  transform:scale(1.035);
+  filter:brightness(1.08);
+}
+.opening .envelope-hint{opacity:0}
 @keyframes cardRise{
   0%{
     height:0;
     opacity:0;
     transform:translate(-50%,100%) rotateX(12deg);
   }
-  35%{
-    height:38vh;
-    opacity:1;
-  }
+  35%{height:38vh;opacity:1}
   100%{
     height:66vh;
     opacity:1;
@@ -120,7 +121,6 @@ button{font-family:inherit}
   font-size:clamp(27px,7vw,37px);
   font-weight:normal;
   font-style:italic;
-  color:#80594d;
   margin:22px 0;
 }
 .card-preview .gold-line{
@@ -155,9 +155,7 @@ button{font-family:inherit}
   background:radial-gradient(circle,#fff 0%,#ffe8b5 30%,#d7a65b88 60%,transparent 75%);
   transform:translate(-50%,-50%) scale(0);
 }
-#gold-burst.active{
-  animation:burst 1.4s ease-out forwards;
-}
+#gold-burst.active{animation:burst 1.4s ease-out forwards}
 @keyframes burst{
   0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}
   35%{opacity:1;transform:translate(-50%,-50%) scale(12)}
@@ -165,17 +163,10 @@ button{font-family:inherit}
 }
 
 /* SITO */
-#site{
-  display:none;
-  opacity:0;
-  transition:opacity 1.2s;
-}
-#site.visible{
-  display:block;
-  opacity:1;
-}
+#site{display:none;opacity:0;transition:opacity 1.2s}
+#site.visible{display:block;opacity:1}
 
-/* COPERTINA LANTERNE */
+/* COPERTINA */
 .hero{
   min-height:100svh;
   position:relative;
@@ -200,11 +191,7 @@ button{font-family:inherit}
   inset:0;
   background:linear-gradient(#171b2b66,#171b2b99);
 }
-.hero-content{
-  position:relative;
-  z-index:2;
-  width:100%;
-}
+.hero-content{position:relative;z-index:2;width:100%}
 .hero-kicker{
   font-size:12px;
   letter-spacing:5px;
@@ -217,10 +204,7 @@ button{font-family:inherit}
   margin:25px 0;
   text-shadow:0 3px 15px #0008;
 }
-.hero-date{
-  font-size:15px;
-  letter-spacing:5px;
-}
+.hero-date{font-size:15px;letter-spacing:5px}
 .scroll-note{
   margin-top:55px;
   font-size:11px;
@@ -235,9 +219,7 @@ button{font-family:inherit}
   position:relative;
   background:#fbf1eb;
 }
-.section:nth-child(even){
-  background:#f4e5df;
-}
+.section:nth-child(even){background:#f4e5df}
 .kicker{
   font-size:11px;
   letter-spacing:4px;
@@ -298,25 +280,20 @@ button{font-family:inherit}
   font-size:25px;
   font-weight:normal;
 }
-.time-box span{
-  font-size:10px;
-  letter-spacing:1px;
-}
+.time-box span{font-size:10px;letter-spacing:1px}
 
-/* CERIMONIA */
-.church-photo{
+/* CERIMONIA E RICEVIMENTO */
+.church-photo,.venue-photo{
   display:block;
   width:min(100%,430px);
   height:auto;
-  object-fit:contain;
+  object-fit:cover;
   margin:20px auto;
   border-radius:4px;
   box-shadow:0 8px 25px #76534525;
 }
-.address{
-  font-size:15px;
-  line-height:1.8;
-}
+.venue-photo{max-height:300px}
+.address{font-size:15px;line-height:1.8}
 .map-link{
   display:inline-block;
   margin-top:18px;
@@ -329,20 +306,12 @@ button{font-family:inherit}
   letter-spacing:1px;
 }
 
-/* RICEVIMENTO E SERVIZI */
-.placeholder{
-  max-width:430px;
-  margin:auto;
-  padding:22px;
-  border:1px dashed #c5a18e;
-  line-height:1.8;
-  font-size:14px;
-}
+/* FOTO E RSVP */
 .info-columns{
   display:grid;
   grid-template-columns:1fr;
   gap:28px;
-  max-width:650px;
+  max-width:700px;
   margin:35px auto 0;
 }
 .info-item{
@@ -355,10 +324,7 @@ button{font-family:inherit}
   font-style:italic;
   margin:5px 0 12px;
 }
-.info-item p{
-  font-size:14px;
-  line-height:1.7;
-}
+.info-item p{font-size:14px;line-height:1.7}
 .disabled-link{
   display:inline-block;
   padding:11px 22px;
@@ -366,6 +332,60 @@ button{font-family:inherit}
   border-radius:30px;
   color:#96776a;
   font-size:13px;
+}
+
+/* MODULO RSVP */
+.rsvp-form{
+  max-width:520px;
+  margin:30px auto 0;
+  text-align:left;
+}
+.form-group{margin-bottom:19px}
+.rsvp-form label{
+  display:block;
+  margin-bottom:8px;
+  font-size:14px;
+  color:#805b4d;
+}
+.rsvp-form input,
+.rsvp-form select,
+.rsvp-form textarea{
+  width:100%;
+  padding:13px 14px;
+  border:1px solid #d4b8a7;
+  border-radius:4px;
+  background:#fffaf6;
+  color:#705247;
+  font-size:15px;
+}
+.rsvp-form textarea{
+  min-height:95px;
+  resize:vertical;
+}
+.rsvp-form input:focus,
+.rsvp-form select:focus,
+.rsvp-form textarea:focus{
+  outline:1px solid #b99761;
+}
+.submit-button{
+  display:block;
+  width:100%;
+  padding:15px;
+  border:0;
+  border-radius:30px;
+  background:#a77c68;
+  color:white;
+  font-size:13px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  cursor:pointer;
+}
+.submit-button:disabled{opacity:.6;cursor:wait}
+#rsvp-message{
+  margin-top:18px;
+  text-align:center;
+  font-size:14px;
+  line-height:1.7;
 }
 
 /* FINALE */
@@ -380,15 +400,10 @@ footer h2{
   font-style:italic;
   font-weight:normal;
 }
-footer p{
-  font-size:13px;
-  letter-spacing:2px;
-}
+footer p{font-size:13px;letter-spacing:2px}
 
 @media(min-width:650px){
-  .info-columns{
-    grid-template-columns:repeat(3,1fr);
-  }
+  .info-columns{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-height:650px){
   .envelope-hint{bottom:5%}
@@ -401,7 +416,6 @@ footer p{
 
 <!-- BUSTA -->
 <div id="envelope-screen">
-
   <img class="envelope-image"
        src="07155BB3-C269-48D6-8450-FADD5DDF4B9D.png"
        alt="Busta rosa cipria con sigillo V e A">
@@ -412,26 +426,16 @@ footer p{
 
   <div class="emerging-card">
     <div class="card-preview">
-
       <div class="ornament">✧ ❀ ✧</div>
-
       <div class="monogram">V & A</div>
-
       <p class="small-text">Con grande gioia vi invitano</p>
-
       <h2>Vincenzo<br>& Angela</h2>
-
       <div class="gold-line"></div>
-
       <p class="small-text">Al loro matrimonio</p>
-
       <p class="date">26 MAGGIO 2029</p>
-
       <div class="bottom-ornament">❀ ✧ ❀</div>
-
     </div>
   </div>
-
 </div>
 
 <div id="gold-burst"></div>
@@ -439,41 +443,27 @@ footer p{
 <!-- INVITO -->
 <main id="site">
 
-  <!-- COPERTINA -->
   <section class="hero">
-
     <img class="hero-image"
          src="IMG_5245.jpeg"
          alt="Cielo notturno con lanterne">
-
     <div class="hero-content">
-
       <p class="hero-kicker">Il nostro matrimonio</p>
-
       <h1>Vincenzo<br>& Angela</h1>
-
       <p class="hero-date">26 MAGGIO 2029</p>
-
       <p class="scroll-note">
         Con gioia vi invitiamo a scoprire il nostro giorno
       </p>
-
       <div>⌄</div>
-
     </div>
   </section>
 
-  <!-- PRESENTAZIONE -->
   <section class="section">
-
     <p class="kicker">Una giornata speciale</p>
-
     <h2>Finalmente insieme</h2>
-
     <img class="couple-photo"
          src="IMG_4805.jpeg"
          alt="Vincenzo e Angela">
-
     <p class="intro">
       Ci sono momenti che diventano ricordi per tutta la vita.
       Con immensa gioia desideriamo condividere con voi
@@ -482,151 +472,157 @@ footer p{
       Saremo felici di avervi accanto per festeggiare
       questo nuovo capitolo insieme.
     </p>
-
     <div class="gold-line"></div>
-
     <p class="date-large">26 · 05 · 2029</p>
-
   </section>
 
-  <!-- COUNTDOWN -->
   <section class="section">
-
     <p class="kicker">Il conto alla rovescia</p>
-
     <h2>Il grande giorno si avvicina</h2>
-
     <div class="countdown">
-
-      <div class="time-box">
-        <strong id="days">--</strong>
-        <span>GIORNI</span>
-      </div>
-
-      <div class="time-box">
-        <strong id="hours">--</strong>
-        <span>ORE</span>
-      </div>
-
-      <div class="time-box">
-        <strong id="minutes">--</strong>
-        <span>MINUTI</span>
-      </div>
-
-      <div class="time-box">
-        <strong id="seconds">--</strong>
-        <span>SECONDI</span>
-      </div>
-
+      <div class="time-box"><strong id="days">--</strong><span>GIORNI</span></div>
+      <div class="time-box"><strong id="hours">--</strong><span>ORE</span></div>
+      <div class="time-box"><strong id="minutes">--</strong><span>MINUTI</span></div>
+      <div class="time-box"><strong id="seconds">--</strong><span>SECONDI</span></div>
     </div>
-
   </section>
 
-  <!-- CERIMONIA -->
   <section class="section">
-
     <p class="kicker">Il momento più importante</p>
-
     <h2>La cerimonia</h2>
-
     <img class="church-photo"
          src="7F367A55-BBA0-4DE4-B357-BC91F3653909.png"
          alt="Chiesa di Santa Croce a Casapesenna">
-
     <h3 style="font-size:23px;font-weight:normal">
       Chiesa di Santa Croce
     </h3>
-
     <p class="address">
       Via Agostino Petrillo 30<br>
       81030 Casapesenna (CE)
     </p>
-
     <a class="map-link"
        href="https://www.google.com/maps/search/?api=1&query=Chiesa+di+Santa+Croce%2C+Via+Agostino+Petrillo+30%2C+Casapesenna"
        target="_blank" rel="noopener">
       ♧ Apri su Google Maps
     </a>
-
   </section>
 
   <!-- RICEVIMENTO -->
   <section class="section">
-
     <p class="kicker">Continuiamo a festeggiare</p>
-
     <h2>Il ricevimento</h2>
-
-    <div class="placeholder">
-      La location del ricevimento è ancora in fase
-      di definizione.
-      <br>
-      Vi comunicheremo presto tutti i dettagli!
-    </div>
-
+    <img class="venue-photo"
+         src="24993_068f8ab73c0809bcaa9a49832ca5ec18cfeb3da8.jpeg"
+         alt="Villa Riflesso">
+    <h3 style="font-size:25px;font-weight:normal">
+      Villa Riflesso
+    </h3>
+    <p class="address">
+      Via Cuma 97<br>
+      Bacoli (NA)
+    </p>
+    <a class="map-link"
+       href="https://www.google.com/maps/search/?api=1&query=Villa+Riflesso%2C+Via+Cuma+97%2C+Bacoli+NA"
+       target="_blank" rel="noopener">
+      ♧ Apri su Google Maps
+    </a>
   </section>
 
-  <!-- CONDIVISIONE E RSVP -->
+  <!-- FOTO -->
   <section class="section">
-
     <p class="kicker">Condividiamo la felicità</p>
-
     <h2>Un giorno da ricordare</h2>
-
     <div class="info-columns">
-
       <div class="info-item">
-
         <h3>Le nostre foto</h3>
-
         <p>
           Ci piacerebbe raccogliere anche i vostri
           scatti e i vostri ricordi della giornata.
         </p>
-
         <span class="disabled-link">QR code in arrivo</span>
-
       </div>
-
       <div class="info-item">
-
-        <h3>Conferma la presenza</h3>
-
-        <p>
-          Vi comunicheremo qui le modalità
-          per confermare la vostra partecipazione.
-        </p>
-
-        <span class="disabled-link">RSVP in arrivo</span>
-
-      </div>
-
-      <div class="info-item">
-
         <h3>Grazie di cuore</h3>
-
         <p>
           Il regalo più bello sarà condividere
           con voi questa giornata speciale.
         </p>
-
       </div>
-
     </div>
-
   </section>
 
-  <!-- FINALE -->
+  <!-- RSVP -->
+  <section class="section" id="rsvp">
+    <p class="kicker">La vostra presenza è importante</p>
+    <h2>Confermate la vostra presenza</h2>
+    <p class="intro">
+      Vi chiediamo gentilmente di comunicarci
+      se sarete dei nostri, compilando il modulo.
+    </p>
+
+    <form class="rsvp-form" id="rsvp-form">
+
+      <div class="form-group">
+        <label for="nome">Nome e cognome *</label>
+        <input type="text" id="nome" name="nome"
+               autocomplete="name" required>
+      </div>
+
+      <div class="form-group">
+        <label for="presenza">Confermate la vostra presenza? *</label>
+        <select id="presenza" name="presenza" required>
+          <option value="">Selezionate una risposta</option>
+          <option value="Sì, ci sarò">Sì, ci sarò</option>
+          <option value="No, non potrò esserci">No, non potrò esserci</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="numero_partecipanti">
+          Numero totale di partecipanti *
+        </label>
+        <input type="number" id="numero_partecipanti"
+               name="numero_partecipanti" min="0" max="20"
+               value="1" required>
+      </div>
+
+      <div class="form-group">
+        <label for="allergie_intolleranze">
+          Allergie o intolleranze alimentari
+        </label>
+        <textarea id="allergie_intolleranze"
+                  name="allergie_intolleranze"
+                  placeholder="Segnalate eventuali allergie o intolleranze"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="preferenze_alimentari">
+          Preferenze alimentari
+        </label>
+        <textarea id="preferenze_alimentari"
+                  name="preferenze_alimentari"
+                  placeholder="Eventuali preferenze alimentari"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="comunicazioni">Altre comunicazioni</label>
+        <textarea id="comunicazioni" name="comunicazioni"
+                  placeholder="Scrivete qui eventuali comunicazioni"></textarea>
+      </div>
+
+      <button class="submit-button" id="submit-button" type="submit">
+        Invia la conferma
+      </button>
+
+      <div id="rsvp-message" aria-live="polite"></div>
+    </form>
+  </section>
+
   <footer>
-
     <h2>Vincenzo & Angela</h2>
-
     <div class="gold-line"></div>
-
     <p>26 MAGGIO 2029</p>
-
     <p>VI ASPETTIAMO!</p>
-
   </footer>
 
 </main>
@@ -635,9 +631,7 @@ footer p{
 let opened = false;
 
 function openInvitation(){
-
   if(opened) return;
-
   opened = true;
 
   const envelope = document.getElementById("envelope-screen");
@@ -649,58 +643,82 @@ function openInvitation(){
 
   setTimeout(()=>{
     envelope.style.opacity = "0";
-  },2100);
+  },2200);
 
   setTimeout(()=>{
     envelope.style.display = "none";
     site.style.display = "block";
-
     requestAnimationFrame(()=>{
       site.classList.add("visible");
     });
-
-  },2900);
+  },3000);
 }
 
-/* COUNTDOWN AL 26 MAGGIO 2029 */
+/* COUNTDOWN */
 function updateCountdown(){
-
   const target = new Date(2029,4,26,0,0,0).getTime();
-  const now = new Date().getTime();
+  const now = Date.now();
   const distance = target-now;
 
   if(distance <= 0){
-
-    document.getElementById("days").textContent = "0";
-    document.getElementById("hours").textContent = "0";
-    document.getElementById("minutes").textContent = "0";
-    document.getElementById("seconds").textContent = "0";
-
+    ["days","hours","minutes","seconds"].forEach(id=>{
+      document.getElementById(id).textContent = "0";
+    });
     return;
   }
 
-  const days = Math.floor(distance/(1000*60*60*24));
+  document.getElementById("days").textContent =
+    Math.floor(distance/(1000*60*60*24));
 
-  const hours = Math.floor(
-    (distance%(1000*60*60*24))/(1000*60*60)
-  );
+  document.getElementById("hours").textContent =
+    Math.floor((distance%(1000*60*60*24))/(1000*60*60));
 
-  const minutes = Math.floor(
-    (distance%(1000*60*60))/(1000*60)
-  );
+  document.getElementById("minutes").textContent =
+    Math.floor((distance%(1000*60*60))/(1000*60));
 
-  const seconds = Math.floor(
-    (distance%(1000*60))/1000
-  );
-
-  document.getElementById("days").textContent = days;
-  document.getElementById("hours").textContent = hours;
-  document.getElementById("minutes").textContent = minutes;
-  document.getElementById("seconds").textContent = seconds;
+  document.getElementById("seconds").textContent =
+    Math.floor((distance%(1000*60))/1000);
 }
-
 updateCountdown();
 setInterval(updateCountdown,1000);
+
+/* INVIO RSVP */
+const GOOGLE_SCRIPT_URL =
+"https://script.google.com/macros/s/AKfycbxRA2WIbDoOl3sesgji6vTYvUwDF5fEyOYATtFB1KBNXoGnDiIcHfXV0-NYm1VAWghB/exec";
+
+document.getElementById("rsvp-form").addEventListener("submit",async function(e){
+  e.preventDefault();
+
+  const form = this;
+  const button = document.getElementById("submit-button");
+  const message = document.getElementById("rsvp-message");
+
+  if(!form.reportValidity()) return;
+
+  button.disabled = true;
+  button.textContent = "Invio in corso...";
+  message.textContent = "";
+
+  try{
+    await fetch(GOOGLE_SCRIPT_URL,{
+      method:"POST",
+      mode:"no-cors",
+      body:new URLSearchParams(new FormData(form))
+    });
+
+    message.textContent =
+      "Grazie! La vostra risposta è stata inviata. Non vediamo l'ora di festeggiare insieme!";
+    form.reset();
+
+  }catch(error){
+    message.textContent =
+      "Si è verificato un problema durante l'invio. Riprova tra qualche minuto.";
+
+  }finally{
+    button.disabled = false;
+    button.textContent = "Invia la conferma";
+  }
+});
 </script>
 
 </body>
