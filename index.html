@@ -17,7 +17,7 @@ body{
 }
 button,input,select,textarea{font:inherit}
 
-/* APERTURA BUSTA + SOLO BAGLIORE DORATO */
+/* APERTURA BUSTA + ZOOM + SOLO BAGLIORE DORATO */
 #envelope-screen{
   position:fixed;
   inset:0;
@@ -29,7 +29,7 @@ button,input,select,textarea{font:inherit}
   align-items:center;
   justify-content:center;
   overflow:hidden;
-  background:radial-gradient(circle at 50% 45%,#f8ebe6 0%,#ebd4cc 100%);
+  background:#ebd4cc;
   transition:opacity .7s ease;
 }
 .envelope-base,.envelope-seal{
@@ -37,15 +37,14 @@ button,input,select,textarea{font:inherit}
   inset:0;
   width:100%;
   height:100%;
-  object-fit:contain;
-  object-position:center;
+  object-fit:cover;
+  object-position:50% 48%;
   pointer-events:none;
-}
-.envelope-base{z-index:1}
-.envelope-seal{
-  z-index:2;
+  transform:scale(1.18) translateY(-1%);
   transform-origin:50% 50%;
 }
+.envelope-base{z-index:1}
+.envelope-seal{z-index:2}
 
 /* Fallback se le PNG della busta non sono trovate o falliscono */
 .envelope-fallback{
@@ -95,11 +94,11 @@ button,input,select,textarea{font:inherit}
 .envelope-hint{
   position:absolute;
   z-index:8;
-  bottom:calc(9% + env(safe-area-inset-bottom));
+  bottom:calc(8% + env(safe-area-inset-bottom));
   padding:13px 28px;
   border:1px solid rgba(255,245,238,.9);
   border-radius:30px;
-  background:rgba(76,47,42,.72);
+  background:rgba(76,47,42,.74);
   backdrop-filter:blur(6px);
   color:#fff8f4;
   letter-spacing:2.5px;
@@ -110,27 +109,41 @@ button,input,select,textarea{font:inherit}
   transition:opacity .45s ease;
 }
 
+@media (max-width:600px) and (orientation:portrait){
+  .envelope-base,.envelope-seal{
+    transform:scale(1.34) translateY(-1.5%);
+  }
+  #envelope-screen.opening .envelope-seal{
+    animation:sealFlareMobile 1.45s cubic-bezier(.22,.8,.25,1) forwards;
+  }
+  @keyframes sealFlareMobile{
+    0%{transform:scale(1.34) translateY(-1.5%);filter:brightness(1)}
+    35%{transform:scale(1.44) translateY(-1.5%);filter:brightness(1.8) drop-shadow(0 0 24px rgba(255,214,138,.95))}
+    100%{transform:scale(1.68) translateY(-1.5%);opacity:0;filter:brightness(2.6)}
+  }
+}
+
 #envelope-screen.opening .envelope-hint{
   opacity:0;
   pointer-events:none;
 }
 #envelope-screen.opening .envelope-seal{
-  animation:sealFlare 1.25s cubic-bezier(.22,.8,.25,1) forwards;
+  animation:sealFlare 1.45s cubic-bezier(.22,.8,.25,1) forwards;
 }
 #envelope-screen.opening .seal-glow{
-  animation:glowExpand 1.35s cubic-bezier(.16,.85,.24,1) forwards;
+  animation:glowExpand 1.55s cubic-bezier(.16,.85,.24,1) forwards;
 }
 #envelope-screen.opening .seal-rays{
-  animation:raysSpin 1.35s ease-out forwards;
+  animation:raysSpin 1.55s ease-out forwards;
 }
 #envelope-screen.opening .envelope-base{
-  animation:envFadeOut 1.15s ease-in .2s forwards;
+  animation:envFadeOut 1.35s ease-in .2s forwards;
 }
 
 @keyframes sealFlare{
-  0%{transform:scale(1);filter:brightness(1)}
-  35%{transform:scale(1.08);filter:brightness(1.8) drop-shadow(0 0 24px rgba(255,214,138,.95))}
-  100%{transform:scale(1.32);opacity:0;filter:brightness(2.4)}
+  0%{transform:scale(1.18) translateY(-1%);filter:brightness(1)}
+  35%{transform:scale(1.28) translateY(-1%);filter:brightness(1.8) drop-shadow(0 0 24px rgba(255,214,138,.95))}
+  100%{transform:scale(1.52) translateY(-1%);opacity:0;filter:brightness(2.6)}
 }
 @keyframes glowExpand{
   0%{opacity:0;transform:translate(-50%,-50%) scale(.35)}
@@ -144,9 +157,9 @@ button,input,select,textarea{font:inherit}
   100%{opacity:0;transform:translate(-50%,-50%) scale(12) rotate(68deg)}
 }
 @keyframes envFadeOut{
-  0%{opacity:1;transform:scale(1)}
-  60%{opacity:.75;transform:scale(1.03)}
-  100%{opacity:0;transform:scale(1.08)}
+  0%{opacity:1;transform:scale(1.18) translateY(-1%)}
+  60%{opacity:.75;transform:scale(1.24) translateY(-1%)}
+  100%{opacity:0;transform:scale(1.32) translateY(-1%)}
 }
 
 /* SITO */
@@ -321,7 +334,7 @@ footer p{font-size:12px;letter-spacing:3px;margin:8px 0}
 
 <body>
 
-<!-- BUSTA CON SOLO BAGLIORE DORATO -->
+<!-- BUSTA CON ZOOM E SOLO BAGLIORE DORATO -->
 <div id="envelope-screen">
   <img id="env-base" class="envelope-base" src="envelope-base-v2.png" alt="Corpo della busta">
   <img id="env-seal" class="envelope-seal" src="envelope-seal-v2.png" alt="Sigillo V e A">
