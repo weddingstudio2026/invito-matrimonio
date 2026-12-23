@@ -17,7 +17,7 @@ body{
 }
 button,input,select,textarea{font:inherit}
 
-/* APERTURA BUSTA + ZOOM + SOLO BAGLIORE DORATO */
+/* APERTURA BUSTA + ZOOM RAVVICINATO + BAGLIORE DORATO */
 #envelope-screen{
   position:fixed;
   inset:0;
@@ -29,8 +29,17 @@ button,input,select,textarea{font:inherit}
   align-items:center;
   justify-content:center;
   overflow:hidden;
-  background:#ebd4cc;
+  background:#e6bfb5;
   transition:opacity .7s ease;
+}
+#envelope-screen::after{
+  content:"";
+  position:absolute;
+  inset:auto 0 0 0;
+  height:28%;
+  z-index:6;
+  pointer-events:none;
+  background:linear-gradient(to top,rgba(45,22,18,.38),transparent);
 }
 .envelope-base,.envelope-seal{
   position:absolute;
@@ -38,9 +47,9 @@ button,input,select,textarea{font:inherit}
   width:100%;
   height:100%;
   object-fit:cover;
-  object-position:50% 48%;
+  object-position:50% 50%;
   pointer-events:none;
-  transform:scale(1.18) translateY(-1%);
+  transform:scale(1.55);
   transform-origin:50% 50%;
 }
 .envelope-base{z-index:1}
@@ -63,14 +72,14 @@ button,input,select,textarea{font:inherit}
   z-index:3;
   top:50%;
   left:50%;
-  width:150px;
-  height:150px;
+  width:165px;
+  height:165px;
   border-radius:50%;
   transform:translate(-50%,-50%) scale(.35);
   opacity:0;
   pointer-events:none;
   background:
-    radial-gradient(circle,#ffffff 0%,#fff0c2 26%,rgba(240,184,106,.75) 52%,transparent 74%);
+    radial-gradient(circle,#ffffff 0%,#fff0c2 26%,rgba(240,184,106,.78) 52%,transparent 74%);
   filter:blur(2px);
 }
 .seal-rays{
@@ -78,14 +87,14 @@ button,input,select,textarea{font:inherit}
   z-index:4;
   top:50%;
   left:50%;
-  width:240px;
-  height:240px;
+  width:260px;
+  height:260px;
   transform:translate(-50%,-50%) scale(.2) rotate(0deg);
   opacity:0;
   pointer-events:none;
   background:repeating-conic-gradient(
     from 0deg,
-    rgba(255,244,204,.85) 0deg 4deg,
+    rgba(255,244,204,.88) 0deg 4deg,
     transparent 4deg 20deg
   );
   -webkit-mask-image:radial-gradient(circle,#000 12%,transparent 70%);
@@ -96,30 +105,38 @@ button,input,select,textarea{font:inherit}
   z-index:8;
   bottom:calc(8% + env(safe-area-inset-bottom));
   padding:13px 28px;
-  border:1px solid rgba(255,245,238,.9);
+  border:1px solid rgba(255,245,238,.92);
   border-radius:30px;
-  background:rgba(76,47,42,.74);
+  background:rgba(76,47,42,.76);
   backdrop-filter:blur(6px);
   color:#fff8f4;
   letter-spacing:2.5px;
   font-size:11px;
   text-transform:uppercase;
   cursor:pointer;
-  box-shadow:0 8px 24px rgba(45,22,18,.32);
+  box-shadow:0 8px 24px rgba(45,22,18,.36);
   transition:opacity .45s ease;
 }
 
 @media (max-width:600px) and (orientation:portrait){
   .envelope-base,.envelope-seal{
-    transform:scale(1.34) translateY(-1.5%);
+    transform:scale(1.85);
   }
   #envelope-screen.opening .envelope-seal{
     animation:sealFlareMobile 1.45s cubic-bezier(.22,.8,.25,1) forwards;
   }
+  #envelope-screen.opening .envelope-base{
+    animation:envFadeOutMobile 1.35s ease-in .2s forwards;
+  }
   @keyframes sealFlareMobile{
-    0%{transform:scale(1.34) translateY(-1.5%);filter:brightness(1)}
-    35%{transform:scale(1.44) translateY(-1.5%);filter:brightness(1.8) drop-shadow(0 0 24px rgba(255,214,138,.95))}
-    100%{transform:scale(1.68) translateY(-1.5%);opacity:0;filter:brightness(2.6)}
+    0%{transform:scale(1.85);filter:brightness(1)}
+    35%{transform:scale(1.98);filter:brightness(1.85) drop-shadow(0 0 26px rgba(255,214,138,.95))}
+    100%{transform:scale(2.25);opacity:0;filter:brightness(2.6)}
+  }
+  @keyframes envFadeOutMobile{
+    0%{opacity:1;transform:scale(1.85)}
+    60%{opacity:.75;transform:scale(1.94)}
+    100%{opacity:0;transform:scale(2.05)}
   }
 }
 
@@ -141,25 +158,25 @@ button,input,select,textarea{font:inherit}
 }
 
 @keyframes sealFlare{
-  0%{transform:scale(1.18) translateY(-1%);filter:brightness(1)}
-  35%{transform:scale(1.28) translateY(-1%);filter:brightness(1.8) drop-shadow(0 0 24px rgba(255,214,138,.95))}
-  100%{transform:scale(1.52) translateY(-1%);opacity:0;filter:brightness(2.6)}
+  0%{transform:scale(1.55);filter:brightness(1)}
+  35%{transform:scale(1.68);filter:brightness(1.85) drop-shadow(0 0 26px rgba(255,214,138,.95))}
+  100%{transform:scale(1.95);opacity:0;filter:brightness(2.6)}
 }
 @keyframes glowExpand{
   0%{opacity:0;transform:translate(-50%,-50%) scale(.35)}
-  30%{opacity:1;transform:translate(-50%,-50%) scale(2.8)}
-  75%{opacity:.9;transform:translate(-50%,-50%) scale(9.5)}
-  100%{opacity:0;transform:translate(-50%,-50%) scale(16)}
+  30%{opacity:1;transform:translate(-50%,-50%) scale(3)}
+  75%{opacity:.92;transform:translate(-50%,-50%) scale(10)}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(17)}
 }
 @keyframes raysSpin{
   0%{opacity:0;transform:translate(-50%,-50%) scale(.25) rotate(0deg)}
-  35%{opacity:.95;transform:translate(-50%,-50%) scale(3.5) rotate(28deg)}
-  100%{opacity:0;transform:translate(-50%,-50%) scale(12) rotate(68deg)}
+  35%{opacity:.95;transform:translate(-50%,-50%) scale(3.6) rotate(28deg)}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(12.5) rotate(68deg)}
 }
 @keyframes envFadeOut{
-  0%{opacity:1;transform:scale(1.18) translateY(-1%)}
-  60%{opacity:.75;transform:scale(1.24) translateY(-1%)}
-  100%{opacity:0;transform:scale(1.32) translateY(-1%)}
+  0%{opacity:1;transform:scale(1.55)}
+  60%{opacity:.75;transform:scale(1.64)}
+  100%{opacity:0;transform:scale(1.74)}
 }
 
 /* SITO */
@@ -334,7 +351,7 @@ footer p{font-size:12px;letter-spacing:3px;margin:8px 0}
 
 <body>
 
-<!-- BUSTA CON ZOOM E SOLO BAGLIORE DORATO -->
+<!-- BUSTA RAVVICINATA CON BAGLIORE DORATO -->
 <div id="envelope-screen">
   <img id="env-base" class="envelope-base" src="envelope-base-v2.png" alt="Corpo della busta">
   <img id="env-seal" class="envelope-seal" src="envelope-seal-v2.png" alt="Sigillo V e A">
