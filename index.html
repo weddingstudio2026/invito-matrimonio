@@ -17,7 +17,7 @@ body{
 }
 button,input,select,textarea{font:inherit}
 
-/* APERTURA BUSTA + LAMPO DORATO */
+/* APERTURA BUSTA + LAMPO DORATO + SOLLEVAMENTO LEMBO */
 #envelope-screen{
   position:fixed;
   inset:0;
@@ -27,6 +27,7 @@ button,input,select,textarea{font:inherit}
   justify-content:center;
   overflow:hidden;
   background:#ebd5ce;
+  perspective:1600px;
   transition:opacity .95s ease;
 }
 .envelope-base,.envelope-seal{
@@ -38,13 +39,34 @@ button,input,select,textarea{font:inherit}
   pointer-events:none;
 }
 .envelope-base{z-index:1}
-.envelope-seal{
+
+.flap-wrapper{
+  position:absolute;
   z-index:2;
+  inset:0;
+  transform-origin:50% 18.4%;
+  transform-style:preserve-3d;
+  pointer-events:none;
+}
+.flap-face{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+}
+.flap-front{transform:rotateX(0deg)}
+.flap-back{transform:rotateX(180deg)}
+
+.envelope-seal{
+  z-index:3;
   transform-origin:50% 50%;
 }
 .seal-glow{
   position:absolute;
-  z-index:3;
+  z-index:4;
   top:50%;
   left:50%;
   width:150px;
@@ -59,7 +81,7 @@ button,input,select,textarea{font:inherit}
 }
 .seal-rays{
   position:absolute;
-  z-index:4;
+  z-index:5;
   top:50%;
   left:50%;
   width:240px;
@@ -98,16 +120,19 @@ button,input,select,textarea{font:inherit}
   pointer-events:none;
 }
 #envelope-screen.opening .envelope-seal{
-  animation:sealFlare 1.45s cubic-bezier(.22,.8,.25,1) forwards;
+  animation:sealFlare 1.25s cubic-bezier(.22,.8,.25,1) forwards;
 }
 #envelope-screen.opening .seal-glow{
-  animation:glowExpand 1.55s cubic-bezier(.16,.85,.24,1) forwards;
+  animation:glowExpand 1.45s cubic-bezier(.16,.85,.24,1) forwards;
 }
 #envelope-screen.opening .seal-rays{
-  animation:raysSpin 1.55s ease-out forwards;
+  animation:raysSpin 1.45s ease-out forwards;
+}
+#envelope-screen.opening .flap-wrapper{
+  animation:flapLift 1.65s cubic-bezier(.42,.04,.22,1) .45s forwards;
 }
 #envelope-screen.opening .envelope-base{
-  animation:envFadeOut 1.35s ease-in .2s forwards;
+  animation:envFadeOut 1.45s ease-in .85s forwards;
 }
 
 @keyframes sealFlare{
@@ -126,10 +151,16 @@ button,input,select,textarea{font:inherit}
   35%{opacity:.95;transform:translate(-50%,-50%) scale(3.5) rotate(28deg)}
   100%{opacity:0;transform:translate(-50%,-50%) scale(12) rotate(68deg)}
 }
+@keyframes flapLift{
+  0%{transform:rotateX(0deg)}
+  32%{transform:rotateX(-42deg)}
+  68%{transform:rotateX(-122deg)}
+  100%{transform:rotateX(-180deg);opacity:0}
+}
 @keyframes envFadeOut{
   0%{opacity:1;transform:scale(1)}
-  60%{opacity:.75;transform:scale(1.04)}
-  100%{opacity:0;transform:scale(1.1)}
+  65%{opacity:.8;transform:scale(1.03)}
+  100%{opacity:0;transform:scale(1.08)}
 }
 
 /* SITO - FIX DISSOLVENZA COMPATIBILE */
@@ -304,9 +335,15 @@ footer p{font-size:12px;letter-spacing:3px;margin:8px 0}
 
 <body>
 
-<!-- BUSTA CON APERTURA A LAMPO DORATO -->
+<!-- BUSTA CON APERTURA A LAMPO DORATO E SOLLEVAMENTO LEMBO -->
 <div id="envelope-screen">
   <img class="envelope-base" src="envelope-base-v2.png" alt="Corpo della busta">
+
+  <div class="flap-wrapper" aria-hidden="true">
+    <img class="flap-face flap-front" src="envelope-flap-front-v2.png" alt="">
+    <img class="flap-face flap-back" src="envelope-flap-back-v2.png" alt="">
+  </div>
+
   <img class="envelope-seal" src="envelope-seal-v2.png" alt="Sigillo V e A">
   <div class="seal-glow" aria-hidden="true"></div>
   <div class="seal-rays" aria-hidden="true"></div>
@@ -536,14 +573,14 @@ function openInvitation(){
   setTimeout(function(){
     site.classList.add("visible");
     window.scrollTo(0,0);
-  },650);
+  },1450);
 
   setTimeout(function(){
     envelope.style.opacity = "0";
     setTimeout(function(){
       envelope.style.display = "none";
     },950);
-  },1150);
+  },1850);
 }
 
 function updateCountdown(){
