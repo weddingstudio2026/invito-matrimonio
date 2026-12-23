@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="it">
 <head>
@@ -17,7 +16,7 @@ body{
 }
 button,input,select,textarea{font:inherit}
 
-/* BUSTA - PER ORA INVARIATA */
+/* BUSTA - INVARIATA */
 #envelope-screen{
   position:fixed;
   inset:0;
@@ -162,6 +161,12 @@ button,input,select,textarea{font:inherit}
 }
 .hero-image{
   position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  /* Leggero effetto respiro sulla foto di sfondo */
+  animation:heroZoom 18s ease-in-out infinite alternate;
+}
+@keyframes heroZoom{
+  from{transform:scale(1)}
+  to{transform:scale(1.06)}
 }
 .hero::after{
   content:"";position:absolute;inset:0;z-index:1;
@@ -176,14 +181,18 @@ button,input,select,textarea{font:inherit}
 .hero-date{font-size:15px;letter-spacing:5px}
 .scroll-note{margin-top:55px;font-size:11px;letter-spacing:3px;text-transform:uppercase}
 
-/* PALLONCINI ANIMATI */
+/* PALLONCINI / LANTERNE ARANCIONI ANIMATI */
 .balloons{
   position:absolute;inset:0;z-index:3;overflow:hidden;pointer-events:none;
 }
 .balloon{
-  position:absolute;bottom:-180px;width:43px;height:56px;
-  border-radius:50% 50% 46% 46%;opacity:.88;
-  box-shadow:inset -8px -7px 12px #0002,inset 7px 5px 12px #ffffff55,0 4px 12px #0002;
+  position:absolute;bottom:-150px;width:44px;height:56px;
+  border-radius:50% 50% 45% 45%;opacity:.92;
+  will-change:transform;
+  box-shadow:
+    inset -8px -8px 14px rgba(130,45,0,.35),
+    inset 7px 6px 14px rgba(255,245,210,.7),
+    0 0 22px rgba(255,145,55,.45);
   animation:floatBalloon linear infinite;
 }
 .balloon::before{
@@ -193,57 +202,104 @@ button,input,select,textarea{font:inherit}
 }
 .balloon::after{
   content:"";position:absolute;top:58px;left:50%;
-  width:1px;height:75px;background:#fff9;
-  transform-origin:top;animation:stringMove 3s ease-in-out infinite alternate;
+  width:1px;height:75px;background:rgba(255,245,225,.75);
+  transform-origin:top;animation:stringMove 2.8s ease-in-out infinite alternate;
 }
 .balloon.one{
-  left:8%;background:radial-gradient(circle at 30% 25%,#fff5e8,#e8b6a8 55%,#bd827e);
-  animation-duration:17s;animation-delay:-5s;
+  left:8%;
+  background:radial-gradient(circle at 30% 25%,#fff4d6,#ff9f50 55%,#c85a1c);
+  animation-duration:15s;animation-delay:-3s;
 }
 .balloon.two{
-  left:25%;background:radial-gradient(circle at 30% 25%,#fff8df,#e9d2a7 55%,#bd9b67);
-  animation-duration:21s;animation-delay:-13s;transform:scale(.65);
+  left:24%;
+  background:radial-gradient(circle at 30% 25%,#fff7df,#f7b267 55%,#c96f2d);
+  animation-duration:19s;animation-delay:-11s;
+  width:34px;height:44px;
 }
 .balloon.three{
-  left:72%;background:radial-gradient(circle at 30% 25%,#fff5e8,#d9a8a6 55%,#ad747d);
-  animation-duration:19s;animation-delay:-8s;transform:scale(.9);
+  left:70%;
+  background:radial-gradient(circle at 30% 25%,#fff3d1,#ff8f3f 55%,#b84d1a);
+  animation-duration:17s;animation-delay:-7s;
+  width:40px;height:52px;
 }
 .balloon.four{
-  left:88%;background:radial-gradient(circle at 30% 25%,#fff8df,#e8d0a6 55%,#b99561);
-  animation-duration:23s;animation-delay:-16s;transform:scale(.72);
+  left:86%;
+  background:radial-gradient(circle at 30% 25%,#fff6db,#f4a261 55%,#c26425);
+  animation-duration:21s;animation-delay:-14s;
+  width:36px;height:46px;
 }
 .balloon.five{
-  left:48%;background:radial-gradient(circle at 30% 25%,#fff5e8,#e9c5b7 55%,#bd9183);
-  animation-duration:25s;animation-delay:-20s;transform:scale(.55);
+  left:47%;
+  background:radial-gradient(circle at 30% 25%,#fff5dc,#ffb066 55%,#cc6b29);
+  animation-duration:23s;animation-delay:-18s;
+  width:30px;height:39px;
 }
 @keyframes floatBalloon{
-  0%{translate:0 0;rotate:-8deg}
-  25%{translate:18px -28vh;rotate:5deg}
-  50%{translate:-12px -55vh;rotate:-5deg}
-  75%{translate:15px -82vh;rotate:7deg}
-  100%{translate:-8px -125vh;rotate:-4deg}
+  0%{transform:translate3d(0,0,0) rotate(-6deg)}
+  25%{transform:translate3d(22px,-32vh,0) rotate(6deg)}
+  50%{transform:translate3d(-18px,-64vh,0) rotate(-5deg)}
+  75%{transform:translate3d(18px,-96vh,0) rotate(5deg)}
+  100%{transform:translate3d(-10px,-135vh,0) rotate(-4deg)}
 }
-@keyframes stringMove{from{rotate:-7deg}to{rotate:7deg}}
+@keyframes stringMove{
+  from{transform:rotate(-8deg)}
+  to{transform:rotate(8deg)}
+}
 
-/* SEZIONI EFFETTO PERGAMENA */
+/* UNICO FOGLIO DI PAPIRO ELEGANTE */
+.papiro-wrapper{
+  position:relative;
+  isolation:isolate;
+  margin:40px auto;
+  width:min(94%,900px);
+  padding:20px 10px 30px;
+  border-radius:6px 14px 8px 12px;
+  border:1px solid #c2a070;
+  background-color:#f6ebda;
+  background-image:
+    radial-gradient(ellipse at 12% 4%,rgba(255,255,255,.75) 0%,transparent 35%),
+    radial-gradient(ellipse at 88% 96%,rgba(218,184,142,.35) 0%,transparent 40%),
+    linear-gradient(to right,rgba(160,122,78,.14) 0%,transparent 6%,transparent 94%,rgba(160,122,78,.14) 100%),
+    linear-gradient(180deg,#fdf8ee 0%,#f5e7d2 45%,#f8ecda 75%,#efe0c6 100%);
+  box-shadow:
+    0 18px 45px rgba(72,46,32,.22),
+    inset 0 0 55px rgba(182,143,92,.22);
+}
+.papiro-wrapper::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:12px;
+  border:1px solid rgba(190,154,98,.65);
+  border-radius:4px 10px 6px 8px;
+  pointer-events:none;
+}
+.papiro-wrapper::after{
+  content:"❦";
+  position:absolute;
+  z-index:1;
+  top:22px;
+  left:50%;
+  transform:translateX(-50%);
+  color:#b9945d;
+  opacity:.7;
+  font-size:26px;
+}
+
+/* SINGOLE SEZIONI DENTRO IL PAPIRO */
 .section{
-  position:relative;isolation:isolate;
-  margin:28px auto;width:min(94%,900px);
-  padding:70px 25px;text-align:center;overflow:hidden;
-  border:1px solid #c6a77e;border-radius:8px;
-  background:
-    radial-gradient(ellipse at 12% 8%,#ffffffa8 0%,transparent 35%),
-    radial-gradient(ellipse at 90% 90%,#e9cfc0aa 0%,transparent 38%),
-    linear-gradient(135deg,#fffaf0 0%,#f7eadb 48%,#fff8ec 100%);
-  box-shadow:0 9px 28px #76534520,inset 0 0 35px #c9a77d20;
+  position:relative;
+  padding:58px 22px;
+  text-align:center;
 }
-.section::before{
-  content:"";position:absolute;z-index:-1;inset:9px;
-  border:1px solid #c8a87399;border-radius:4px;pointer-events:none;
-}
-.section::after{
-  content:"❦";position:absolute;z-index:-1;top:17px;right:24px;
-  color:#c2a077;opacity:.45;font-size:29px;
+.section + .section::before{
+  content:"✧ ❀ ✧";
+  display:block;
+  color:#bd9a65;
+  font-size:16px;
+  letter-spacing:8px;
+  opacity:.75;
+  margin-bottom:46px;
 }
 .section h2{
   font-size:clamp(30px,7vw,43px);font-weight:normal;
@@ -334,7 +390,8 @@ footer p{font-size:13px;letter-spacing:2px}
 
 @media(min-width:650px){
   .info-columns{grid-template-columns:repeat(2,1fr)}
-  .section{padding:85px 55px}
+  .papiro-wrapper{padding:35px 40px 45px}
+  .section{padding:68px 45px}
 }
 @media(max-height:650px){
   .envelope-hint{bottom:5%}
@@ -404,161 +461,166 @@ footer p{font-size:13px;letter-spacing:2px}
     </div>
   </section>
 
-  <section class="section">
-    <p class="kicker">Una giornata speciale</p>
-    <h2>Finalmente insieme</h2>
+  <!-- UNICO FOGLIO DI PAPIRO -->
+  <div class="papiro-wrapper">
 
-    <img class="couple-photo" src="IMG_4805.jpeg" alt="Vincenzo e Angela">
+    <section class="section">
+      <p class="kicker">Una giornata speciale</p>
+      <h2>Finalmente insieme</h2>
 
-    <p class="intro">
-      Ci sono momenti che diventano ricordi per tutta la vita.
-      Con immensa gioia desideriamo condividere con voi
-      il giorno più importante della nostra storia.
-      <br><br>
-      Saremo felici di avervi accanto per festeggiare
-      questo nuovo capitolo insieme.
-    </p>
+      <img class="couple-photo" src="IMG_4805.jpeg" alt="Vincenzo e Angela">
 
-    <div class="gold-line"></div>
-    <p class="date-large">26 · 05 · 2029</p>
-  </section>
+      <p class="intro">
+        Ci sono momenti che diventano ricordi per tutta la vita.
+        Con immensa gioia desideriamo condividere con voi
+        il giorno più importante della nostra storia.
+        <br><br>
+        Saremo felici di avervi accanto per festeggiare
+        questo nuovo capitolo insieme.
+      </p>
 
-  <section class="section">
-    <p class="kicker">Il conto alla rovescia</p>
-    <h2>Il grande giorno si avvicina</h2>
+      <div class="gold-line"></div>
+      <p class="date-large">26 · 05 · 2029</p>
+    </section>
 
-    <div class="countdown">
-      <div class="time-box"><strong id="days">--</strong><span>GIORNI</span></div>
-      <div class="time-box"><strong id="hours">--</strong><span>ORE</span></div>
-      <div class="time-box"><strong id="minutes">--</strong><span>MINUTI</span></div>
-      <div class="time-box"><strong id="seconds">--</strong><span>SECONDI</span></div>
-    </div>
-  </section>
+    <section class="section">
+      <p class="kicker">Il conto alla rovescia</p>
+      <h2>Il grande giorno si avvicina</h2>
 
-  <section class="section">
-    <p class="kicker">Il momento più importante</p>
-    <h2>La cerimonia</h2>
-
-    <img class="church-photo"
-         src="7F367A55-BBA0-4DE4-B357-BC91F3653909.png"
-         alt="Chiesa di Santa Croce a Casapesenna">
-
-    <h3 style="font-size:23px;font-weight:normal">Chiesa di Santa Croce</h3>
-
-    <p class="address">
-      Via Agostino Petrillo 30<br>
-      81030 Casapesenna (CE)
-    </p>
-
-    <a class="map-link"
-       href="https://www.google.com/maps/search/?api=1&query=Chiesa+di+Santa+Croce%2C+Via+Agostino+Petrillo+30%2C+Casapesenna"
-       target="_blank" rel="noopener">
-      ♧ Apri su Google Maps
-    </a>
-  </section>
-
-  <section class="section">
-    <p class="kicker">Continuiamo a festeggiare</p>
-    <h2>Il ricevimento</h2>
-
-    <img class="venue-photo"
-         src="24993_068f8ab73c0809bcaa9a49832ca5ec18cfeb3da8.jpeg"
-         alt="Villa Riflesso">
-
-    <h3 style="font-size:25px;font-weight:normal">Villa Riflesso</h3>
-
-    <p class="address">
-      Via Cuma 97<br>
-      Bacoli (NA)
-    </p>
-
-    <a class="map-link"
-       href="https://www.google.com/maps/search/?api=1&query=Villa+Riflesso%2C+Via+Cuma+97%2C+Bacoli+NA"
-       target="_blank" rel="noopener">
-      ♧ Apri su Google Maps
-    </a>
-  </section>
-
-  <section class="section">
-    <p class="kicker">Condividiamo la felicità</p>
-    <h2>Un giorno da ricordare</h2>
-
-    <div class="info-columns">
-      <div class="info-item">
-        <h3>Le nostre foto</h3>
-        <p>
-          Ci piacerebbe raccogliere anche i vostri
-          scatti e i vostri ricordi della giornata.
-        </p>
-        <span class="disabled-link">QR code in arrivo</span>
+      <div class="countdown">
+        <div class="time-box"><strong id="days">--</strong><span>GIORNI</span></div>
+        <div class="time-box"><strong id="hours">--</strong><span>ORE</span></div>
+        <div class="time-box"><strong id="minutes">--</strong><span>MINUTI</span></div>
+        <div class="time-box"><strong id="seconds">--</strong><span>SECONDI</span></div>
       </div>
+    </section>
 
-      <div class="info-item">
-        <h3>Grazie di cuore</h3>
-        <p>
-          Il regalo più bello sarà condividere
-          con voi questa giornata speciale.
-        </p>
+    <section class="section">
+      <p class="kicker">Il momento più importante</p>
+      <h2>La cerimonia</h2>
+
+      <img class="church-photo"
+           src="7F367A55-BBA0-4DE4-B357-BC91F3653909.png"
+           alt="Chiesa di Santa Croce a Casapesenna">
+
+      <h3 style="font-size:23px;font-weight:normal">Chiesa di Santa Croce</h3>
+
+      <p class="address">
+        Via Agostino Petrillo 30<br>
+        81030 Casapesenna (CE)
+      </p>
+
+      <a class="map-link"
+         href="https://www.google.com/maps/search/?api=1&query=Chiesa+di+Santa+Croce%2C+Via+Agostino+Petrillo+30%2C+Casapesenna"
+         target="_blank" rel="noopener">
+        ♧ Apri su Google Maps
+      </a>
+    </section>
+
+    <section class="section">
+      <p class="kicker">Continuiamo a festeggiare</p>
+      <h2>Il ricevimento</h2>
+
+      <img class="venue-photo"
+           src="24993_068f8ab73c0809bcaa9a49832ca5ec18cfeb3da8.jpeg"
+           alt="Villa Riflesso">
+
+      <h3 style="font-size:25px;font-weight:normal">Villa Riflesso</h3>
+
+      <p class="address">
+        Via Cuma 97<br>
+        Bacoli (NA)
+      </p>
+
+      <a class="map-link"
+         href="https://www.google.com/maps/search/?api=1&query=Villa+Riflesso%2C+Via+Cuma+97%2C+Bacoli+NA"
+         target="_blank" rel="noopener">
+        ♧ Apri su Google Maps
+      </a>
+    </section>
+
+    <section class="section">
+      <p class="kicker">Condividiamo la felicità</p>
+      <h2>Un giorno da ricordare</h2>
+
+      <div class="info-columns">
+        <div class="info-item">
+          <h3>Le nostre foto</h3>
+          <p>
+            Ci piacerebbe raccogliere anche i vostri
+            scatti e i vostri ricordi della giornata.
+          </p>
+          <span class="disabled-link">QR code in arrivo</span>
+        </div>
+
+        <div class="info-item">
+          <h3>Grazie di cuore</h3>
+          <p>
+            Il regalo più bello sarà condividere
+            con voi questa giornata speciale.
+          </p>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section" id="rsvp">
-    <p class="kicker">La vostra presenza è importante</p>
-    <h2>Confermate la vostra presenza</h2>
+    <section class="section" id="rsvp">
+      <p class="kicker">La vostra presenza è importante</p>
+      <h2>Confermate la vostra presenza</h2>
 
-    <p class="intro">
-      Vi chiediamo gentilmente di comunicarci
-      se sarete dei nostri, compilando il modulo.
-    </p>
+      <p class="intro">
+        Vi chiediamo gentilmente di comunicarci
+        se sarete dei nostri, compilando il modulo.
+      </p>
 
-    <form class="rsvp-form" id="rsvp-form">
+      <form class="rsvp-form" id="rsvp-form">
 
-      <div class="form-group">
-        <label for="nome">Nome e cognome *</label>
-        <input type="text" id="nome" name="nome" autocomplete="name" required>
-      </div>
+        <div class="form-group">
+          <label for="nome">Nome e cognome *</label>
+          <input type="text" id="nome" name="nome" autocomplete="name" required>
+        </div>
 
-      <div class="form-group">
-        <label for="presenza">Confermate la vostra presenza? *</label>
-        <select id="presenza" name="presenza" required>
-          <option value="">Selezionate una risposta</option>
-          <option value="Sì, ci sarò">Sì, ci sarò</option>
-          <option value="No, non potrò esserci">No, non potrò esserci</option>
-        </select>
-      </div>
+        <div class="form-group">
+          <label for="presenza">Confermate la vostra presenza? *</label>
+          <select id="presenza" name="presenza" required>
+            <option value="">Selezionate una risposta</option>
+            <option value="Sì, ci sarò">Sì, ci sarò</option>
+            <option value="No, non potrò esserci">No, non potrò esserci</option>
+          </select>
+        </div>
 
-      <div class="form-group">
-        <label for="numero_partecipanti">Numero totale di partecipanti *</label>
-        <input type="number" id="numero_partecipanti"
-               name="numero_partecipanti" min="0" max="20" value="1" required>
-      </div>
+        <div class="form-group">
+          <label for="numero_partecipanti">Numero totale di partecipanti *</label>
+          <input type="number" id="numero_partecipanti"
+                 name="numero_partecipanti" min="0" max="20" value="1" required>
+        </div>
 
-      <div class="form-group">
-        <label for="allergie_intolleranze">Allergie o intolleranze alimentari</label>
-        <textarea id="allergie_intolleranze" name="allergie_intolleranze"
-                  placeholder="Segnalate eventuali allergie o intolleranze"></textarea>
-      </div>
+        <div class="form-group">
+          <label for="allergie_intolleranze">Allergie o intolleranze alimentari</label>
+          <textarea id="allergie_intolleranze" name="allergie_intolleranze"
+                    placeholder="Segnalate eventuali allergie o intolleranze"></textarea>
+        </div>
 
-      <div class="form-group">
-        <label for="preferenze_alimentari">Preferenze alimentari</label>
-        <textarea id="preferenze_alimentari" name="preferenze_alimentari"
-                  placeholder="Eventuali preferenze alimentari"></textarea>
-      </div>
+        <div class="form-group">
+          <label for="preferenze_alimentari">Preferenze alimentari</label>
+          <textarea id="preferenze_alimentari" name="preferenze_alimentari"
+                    placeholder="Eventuali preferenze alimentari"></textarea>
+        </div>
 
-      <div class="form-group">
-        <label for="comunicazioni">Altre comunicazioni</label>
-        <textarea id="comunicazioni" name="comunicazioni"
-                  placeholder="Scrivete qui eventuali comunicazioni"></textarea>
-      </div>
+        <div class="form-group">
+          <label for="comunicazioni">Altre comunicazioni</label>
+          <textarea id="comunicazioni" name="comunicazioni"
+                    placeholder="Scrivete qui eventuali comunicazioni"></textarea>
+        </div>
 
-      <button class="submit-button" id="submit-button" type="submit">
-        Invia la conferma
-      </button>
+        <button class="submit-button" id="submit-button" type="submit">
+          Invia la conferma
+        </button>
 
-      <div id="rsvp-message" aria-live="polite"></div>
-    </form>
-  </section>
+        <div id="rsvp-message" aria-live="polite"></div>
+      </form>
+    </section>
+
+  </div>
 
   <footer>
     <h2>Vincenzo & Angela</h2>
@@ -668,4 +730,3 @@ rsvpForm.addEventListener("submit",function(event){
 
 </body>
 </html>
-```
