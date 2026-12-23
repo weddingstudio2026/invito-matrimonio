@@ -10,7 +10,7 @@
 html{scroll-behavior:smooth}
 body{
   margin:0;
-  background:#f3e6e2;
+  background:#dfaa9c;
   color:#563e37;
   font-family:Georgia,serif;
   -webkit-font-smoothing:antialiased;
@@ -29,8 +29,29 @@ button,input,select,textarea{font:inherit}
   align-items:center;
   justify-content:center;
   overflow:hidden;
-  background:#e6bfb5;
+  background:#dfaa9c;
   transition:opacity .7s ease;
+}
+/* Uniforma la parte superiore rosa chiara al tono del lembo sottostante */
+.flap-tint{
+  position:absolute;
+  inset:0;
+  z-index:2;
+  pointer-events:none;
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(196,136,122,.56) 0%,
+      rgba(206,149,135,.34) 24%,
+      rgba(214,160,146,.08) 44%,
+      transparent 58%
+    ),
+    radial-gradient(
+      ellipse 120% 42% at 50% 8%,
+      rgba(176,116,104,.38),
+      transparent 72%
+    );
+  mix-blend-mode:multiply;
 }
 #envelope-screen::after{
   content:"";
@@ -53,7 +74,7 @@ button,input,select,textarea{font:inherit}
   transform-origin:50% 50%;
 }
 .envelope-base{z-index:1}
-.envelope-seal{z-index:2}
+.envelope-seal{z-index:3}
 
 /* Fallback se le PNG della busta non sono trovate o falliscono */
 .envelope-fallback{
@@ -69,7 +90,7 @@ button,input,select,textarea{font:inherit}
 
 .seal-glow{
   position:absolute;
-  z-index:3;
+  z-index:4;
   top:50%;
   left:50%;
   width:165px;
@@ -84,7 +105,7 @@ button,input,select,textarea{font:inherit}
 }
 .seal-rays{
   position:absolute;
-  z-index:4;
+  z-index:5;
   top:50%;
   left:50%;
   width:260px;
@@ -143,6 +164,10 @@ button,input,select,textarea{font:inherit}
 #envelope-screen.opening .envelope-hint{
   opacity:0;
   pointer-events:none;
+}
+#envelope-screen.opening .flap-tint{
+  opacity:0;
+  transition:opacity .7s ease;
 }
 #envelope-screen.opening .envelope-seal{
   animation:sealFlare 1.45s cubic-bezier(.22,.8,.25,1) forwards;
@@ -226,9 +251,13 @@ button,input,select,textarea{font:inherit}
 .hero-time span{font-size:9px;letter-spacing:2.5px;opacity:.88}
 .scroll-note{
   margin-top:34px;font-size:11px;letter-spacing:2.5px;
-  text-transform:uppercase;color:#664b43;
+  text-transform:uppercase;color:#fff9f4;
+  text-shadow:0 2px 12px rgba(0,0,0,.5);
 }
-.scroll-chevron{color:#664b43;margin-top:6px;font-size:18px}
+.scroll-chevron{
+  color:#fff9f4;margin-top:6px;font-size:18px;
+  text-shadow:0 2px 12px rgba(0,0,0,.5);
+}
 
 /* CORPO CONTINUO */
 .editorial-sheet{
@@ -354,6 +383,7 @@ footer p{font-size:12px;letter-spacing:3px;margin:8px 0}
 <!-- BUSTA RAVVICINATA CON BAGLIORE DORATO -->
 <div id="envelope-screen">
   <img id="env-base" class="envelope-base" src="envelope-base-v2.png" alt="Corpo della busta">
+  <div class="flap-tint" aria-hidden="true"></div>
   <img id="env-seal" class="envelope-seal" src="envelope-seal-v2.png" alt="Sigillo V e A">
   <div class="envelope-fallback">
     <p style="font-size:11px;letter-spacing:3px;text-transform:uppercase">26 Maggio 2029</p>
@@ -517,160 +547,3 @@ footer p{font-size:12px;letter-spacing:3px;margin:8px 0}
           </div>
 
           <div class="form-group">
-            <label for="preferenze_alimentari">Preferenze alimentari</label>
-            <textarea id="preferenze_alimentari" name="preferenze_alimentari"
-                      placeholder="Eventuali preferenze alimentari"></textarea>
-          </div>
-
-          <div class="form-group">
-            <label for="comunicazioni">Altre comunicazioni</label>
-            <textarea id="comunicazioni" name="comunicazioni"
-                      placeholder="Scrivete qui eventuali comunicazioni"></textarea>
-          </div>
-
-          <button class="submit-button" id="submit-button" type="submit">
-            Invia la conferma
-          </button>
-
-          <div id="rsvp-message" aria-live="polite"></div>
-        </form>
-      </section>
-    </div>
-
-    <section class="section">
-      <p class="kicker">Condividiamo la felicità</p>
-      <h2>Un giorno da ricordare</h2>
-
-      <div class="info-columns">
-        <div class="info-item">
-          <h3>Le nostre foto</h3>
-          <p>
-            Ci piacerebbe raccogliere anche i vostri
-            scatti e i vostri ricordi della giornata.
-          </p>
-          <span class="disabled-link">QR code in arrivo</span>
-        </div>
-
-        <div class="info-item">
-          <h3>Grazie di cuore</h3>
-          <p>
-            Il regalo più bello sarà condividere
-            con voi questa giornata speciale.
-          </p>
-        </div>
-      </div>
-    </section>
-
-  </div>
-
-  <footer>
-    <h2>Vincenzo & Angela</h2>
-    <div class="gold-line"></div>
-    <p>26 MAGGIO 2029</p>
-    <p>VI ASPETTIAMO!</p>
-  </footer>
-
-</main>
-
-<script>
-let invitationOpened = false;
-
-(function checkEnvelopeImages(){
-  const screen = document.getElementById("envelope-screen");
-  const base = document.getElementById("env-base");
-  const seal = document.getElementById("env-seal");
-
-  function onFail(img){
-    img.style.display = "none";
-    screen.classList.add("img-error");
-  }
-  base.addEventListener("error", function(){ onFail(base); });
-  seal.addEventListener("error", function(){ onFail(seal); });
-})();
-
-function openInvitation(){
-  if(invitationOpened) return;
-  invitationOpened = true;
-
-  const envelope = document.getElementById("envelope-screen");
-  const site = document.getElementById("site");
-
-  envelope.classList.add("opening");
-
-  setTimeout(function(){
-    site.classList.add("visible");
-    window.scrollTo(0,0);
-  },650);
-
-  setTimeout(function(){
-    envelope.style.opacity = "0";
-    setTimeout(function(){
-      envelope.style.display = "none";
-    },700);
-  },1150);
-}
-
-function updateCountdown(){
-  const weddingDate = new Date("2029-05-26T00:00:00+02:00").getTime();
-  const now = new Date().getTime();
-  const distance = weddingDate - now;
-
-  let days = "0", hours = "0", minutes = "0", seconds = "0";
-
-  if(distance > 0){
-    days = String(Math.floor(distance / (1000*60*60*24)));
-    hours = String(Math.floor((distance % (1000*60*60*24)) / (1000*60*60)));
-    minutes = String(Math.floor((distance % (1000*60*60)) / (1000*60)));
-    seconds = String(Math.floor((distance % (1000*60)) / 1000));
-  }
-
-  ["days","hours","minutes","seconds"].forEach(function(id, idx){
-    const val = [days,hours,minutes,seconds][idx];
-    document.getElementById("hero-" + id).textContent = val;
-  });
-}
-updateCountdown();
-setInterval(updateCountdown,1000);
-
-const rsvpForm = document.getElementById("rsvp-form");
-
-rsvpForm.addEventListener("submit",function(event){
-  event.preventDefault();
-
-  const button = document.getElementById("submit-button");
-  const message = document.getElementById("rsvp-message");
-
-  button.disabled = true;
-  button.textContent = "Invio in corso...";
-  message.textContent = "";
-
-  const scriptURL = "https://script.google.com/macros/s/AKfycbxRA2WIbDoOl3sesgji6vTYvUwDF5fEyOYATtFB1KBNXoGnDiIcHfXV0-NYm1VAWghB/exec";
-
-  const formData = new FormData(rsvpForm);
-  const data = new URLSearchParams();
-
-  formData.forEach(function(value,key){
-    data.append(key,value);
-  });
-
-  fetch(scriptURL,{
-    method:"POST",
-    mode:"no-cors",
-    body:data
-  })
-  .then(function(){
-    message.textContent = "Grazie! La vostra risposta è stata inviata.";
-    rsvpForm.reset();
-    button.disabled = false;
-    button.textContent = "Invia la conferma";
-  })
-  .catch(function(){
-    message.textContent = "Si è verificato un problema. Riprova tra poco.";
-    button.disabled = false;
-    button.textContent = "Invia la conferma";
-  });
-});
-</script>
-
-</body>
-</html>
