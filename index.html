@@ -10,14 +10,14 @@
 html{scroll-behavior:smooth}
 body{
   margin:0;
-  background:#f6ece8;
-  color:#5c453e;
+  background:#f3e6e2;
+  color:#563e37;
   font-family:Georgia,serif;
   -webkit-font-smoothing:antialiased;
 }
 button,input,select,textarea{font:inherit}
 
-/* BUSTA - INVARIATA */
+/* BUSTA CON INIZIALI V & A E APERTURA */
 #envelope-screen{
   position:fixed;
   inset:0;
@@ -26,7 +26,7 @@ button,input,select,textarea{font:inherit}
   align-items:center;
   justify-content:center;
   overflow:hidden;
-  background:#f5e5df;
+  background:radial-gradient(circle at 50% 45%,#f6e7e2,#e6cec6);
   perspective:1600px;
 }
 .envelope-base,.envelope-seal{
@@ -62,28 +62,14 @@ button,input,select,textarea{font:inherit}
   pointer-events:none;
 }
 .card-content{position:relative;padding:55px 20px 25px}
-.card-content .ornament{
-  color:#b99761;font-size:22px;letter-spacing:5px;margin-bottom:20px;
-}
-.card-content .monogram{
-  color:#b18b55;font-size:32px;margin-bottom:14px;
-}
-.card-content .small-text{
-  font-size:10px;letter-spacing:3px;text-transform:uppercase;
-}
-.card-content h2{
-  color:#80594d;font-size:clamp(28px,7vw,37px);
-  font-style:italic;font-weight:normal;margin:22px 0;
-}
-.card-content .gold-line{
-  width:55px;height:1px;background:#b99761;margin:22px auto;
-}
-.card-content .date{
-  color:#a17c69;font-size:13px;letter-spacing:4px;margin-top:20px;
-}
-.card-content .bottom-ornament{
-  color:#b99761;font-size:20px;margin-top:25px;
-}
+.card-content .ornament{color:#b99761;font-size:22px;letter-spacing:5px;margin-bottom:20px}
+.card-content .monogram{color:#b18b55;font-size:32px;margin-bottom:14px}
+.card-content .small-text{font-size:10px;letter-spacing:3px;text-transform:uppercase}
+.card-content h2{color:#80594d;font-size:clamp(28px,7vw,37px);font-style:italic;font-weight:normal;margin:22px 0}
+.card-content .gold-line{width:55px;height:1px;background:#b99761;margin:22px auto}
+.card-content .date{color:#a17c69;font-size:13px;letter-spacing:4px;margin-top:20px}
+.card-content .bottom-ornament{color:#b99761;font-size:20px;margin-top:25px}
+
 .flap-wrapper{
   position:absolute;z-index:4;inset:0;
   transform-origin:50% 18.4%;
@@ -97,18 +83,44 @@ button,input,select,textarea{font:inherit}
 }
 .flap-front{transform:rotateX(0deg)}
 .flap-back{transform:rotateX(180deg)}
+
 .envelope-seal{z-index:5;transform-origin:50% 50%}
+.seal-monogram{
+  position:fixed;
+  z-index:6;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:96px;
+  height:96px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#8f5d52;
+  font-style:italic;
+  font-size:24px;
+  letter-spacing:2px;
+  background:radial-gradient(circle,rgba(242,202,191,.78),rgba(196,143,131,.38) 70%,transparent 75%);
+  box-shadow:inset 0 0 14px rgba(255,244,238,.65),0 6px 18px rgba(72,38,34,.25);
+  pointer-events:none;
+  transition:opacity .45s ease,transform .7s ease;
+}
 .envelope-hint{
-  position:absolute;z-index:8;bottom:12%;
-  padding:13px 27px;border:1px solid #b88978;
-  border-radius:30px;background:rgba(255,248,244,.94);
-  color:#805b4d;letter-spacing:2px;font-size:12px;
+  position:absolute;z-index:8;bottom:11%;
+  padding:13px 28px;border:1px solid #b88978;
+  border-radius:30px;background:rgba(255,248,244,.95);
+  color:#7a5347;letter-spacing:2.5px;font-size:11px;
   text-transform:uppercase;cursor:pointer;
-  box-shadow:0 4px 18px #7d514533;
+  box-shadow:0 6px 20px rgba(85,48,38,.22);
   transition:opacity .5s;
 }
 #envelope-screen.opening .envelope-seal{
   animation:sealRelease .8s cubic-bezier(.2,.7,.3,1) forwards;
+}
+#envelope-screen.opening .seal-monogram{
+  opacity:0;
+  transform:translate(-50%,-62%) scale(1.18);
 }
 #envelope-screen.opening .flap-wrapper{
   animation:flapOpen 1.8s cubic-bezier(.45,.05,.25,1) .65s forwards;
@@ -116,9 +128,8 @@ button,input,select,textarea{font:inherit}
 #envelope-screen.opening .envelope-card{
   animation:cardRise 2.8s cubic-bezier(.22,.75,.25,1) 1.15s forwards;
 }
-#envelope-screen.opening .envelope-hint{
-  opacity:0;pointer-events:none;
-}
+#envelope-screen.opening .envelope-hint{opacity:0;pointer-events:none}
+
 @keyframes sealRelease{
   0%{opacity:1;transform:translateY(0) scale(1)}
   35%{transform:translateY(-12px) scale(1.06) rotate(-5deg)}
@@ -136,29 +147,30 @@ button,input,select,textarea{font:inherit}
   60%{height:55vh;opacity:1}
   100%{height:66vh;opacity:1;transform:translate(-50%,-10%) scale(1)}
 }
+
 #gold-burst{
   position:fixed;z-index:30;top:50%;left:50%;
-  width:30px;height:30px;border-radius:50%;
+  width:34px;height:34px;border-radius:50%;
   pointer-events:none;
-  background:radial-gradient(circle,#fff 0%,#ffe8b5 30%,#d7a65b88 60%,transparent 75%);
+  background:radial-gradient(circle,#fff 0%,#ffe7b3 32%,#d7a65b99 62%,transparent 76%);
   transform:translate(-50%,-50%) scale(0);
 }
-#gold-burst.active{animation:burst 1.4s ease-out forwards}
+#gold-burst.active{animation:burst 1.5s ease-out forwards}
 @keyframes burst{
   0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}
-  35%{opacity:1;transform:translate(-50%,-50%) scale(12)}
-  100%{opacity:0;transform:translate(-50%,-50%) scale(35)}
+  35%{opacity:1;transform:translate(-50%,-50%) scale(14)}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(38)}
 }
 
 /* SITO */
 #site{display:none;opacity:0;transition:opacity 1.2s}
 #site.visible{display:block;opacity:1}
 
-/* COPERTINA STILE VIDEO */
+/* COPERTINA */
 .hero{
   min-height:100svh;position:relative;
   display:flex;align-items:center;justify-content:center;
-  text-align:center;color:#fff8f2;overflow:hidden;padding:48px 22px;
+  text-align:center;color:#fff9f4;overflow:hidden;padding:48px 22px;
 }
 .hero-image{
   position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover;
@@ -173,129 +185,93 @@ button,input,select,textarea{font:inherit}
 .hero::after{
   content:"";position:absolute;inset:0;z-index:1;
   background:linear-gradient(
-    rgba(18,22,42,.38) 0%,
-    rgba(24,25,45,.58) 62%,
-    rgba(246,236,232,1) 100%
+    rgba(15,20,42,.36) 0%,
+    rgba(22,24,44,.58) 64%,
+    rgba(243,230,226,1) 100%
   );
 }
 .hero-content{position:relative;z-index:5;width:100%;max-width:560px}
 .hero-kicker{font-size:11px;letter-spacing:4px;text-transform:uppercase;opacity:.92}
 .hero h1{
   font-size:clamp(44px,11vw,74px);font-weight:normal;
-  font-style:italic;margin:18px 0 12px;text-shadow:0 3px 18px rgba(0,0,0,.55);
+  font-style:italic;margin:18px 0 10px;text-shadow:0 3px 18px rgba(0,0,0,.55);
 }
 .hero-date{font-size:13px;letter-spacing:4px;opacity:.95}
 .hero-countdown{
-  display:flex;justify-content:center;gap:18px;flex-wrap:wrap;
-  margin:28px auto 0;
+  display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin:28px auto 0;
 }
-.hero-time{min-width:62px}
-.hero-time strong{display:block;font-size:28px;font-weight:normal;letter-spacing:1px}
-.hero-time span{font-size:9px;letter-spacing:2.5px;opacity:.85}
+.hero-time{min-width:60px}
+.hero-time strong{display:block;font-size:28px;font-weight:normal}
+.hero-time span{font-size:9px;letter-spacing:2.5px;opacity:.88}
 .scroll-note{
   margin-top:34px;font-size:11px;letter-spacing:2.5px;
-  text-transform:uppercase;color:#6e5249;
+  text-transform:uppercase;color:#664b43;
 }
-.scroll-chevron{color:#6e5249;margin-top:6px;font-size:18px}
+.scroll-chevron{color:#664b43;margin-top:6px;font-size:18px}
 
-/* CORPO CONTINUO ROSA CIPRIA & AVORIO */
+/* CORPO CONTINUO */
 .editorial-sheet{
-  background:linear-gradient(180deg,#f6ece8 0%,#fbf6f3 28%,#f5e8e3 64%,#faf5f2 100%);
+  background:linear-gradient(180deg,#f3e6e2 0%,#faf4f1 24%,#f4e6e1 62%,#faf5f2 100%);
 }
 .section{
-  position:relative;
-  max-width:680px;
-  margin:0 auto;
-  padding:64px 22px;
-  text-align:center;
+  position:relative;max-width:680px;margin:0 auto;
+  padding:64px 22px;text-align:center;
 }
 .section + .section::before{
-  content:"";
-  display:block;
-  width:1px;
-  height:36px;
-  margin:0 auto 42px;
+  content:"";display:block;width:1px;height:36px;margin:0 auto 42px;
   background:linear-gradient(to bottom,transparent,#c7a599,transparent);
 }
-.kicker{
-  font-size:10px;letter-spacing:3.5px;text-transform:uppercase;color:#9a786c;
-}
+.kicker{font-size:10px;letter-spacing:3.5px;text-transform:uppercase;color:#997669}
 .section h2{
   font-size:clamp(30px,7.5vw,42px);font-weight:normal;
-  font-style:italic;margin:12px 0 18px;color:#5a3e36;
+  font-style:italic;margin:12px 0 14px;color:#563c35;
 }
-.glass-mark{
-  font-size:20px;color:#b48d7e;letter-spacing:6px;margin:8px 0 20px;
-}
+.glass-mark{font-size:20px;color:#b48d7e;letter-spacing:6px;margin:6px 0 20px}
 .gold-line{width:54px;height:1px;background:#c5a293;margin:26px auto}
-.intro{max-width:460px;margin:0 auto;font-size:15px;line-height:1.95;color:#5c453e}
+.intro{max-width:460px;margin:0 auto;font-size:15px;line-height:1.95;color:#563e37}
 
-/* FOTO COPPIA IN MEDAGLIONE MORBIDO */
 .couple-photo{
-  display:block;
-  width:min(70vw,270px);
-  aspect-ratio:1/1;
-  object-fit:cover;
-  margin:24px auto 28px;
-  border-radius:50%;
-  padding:7px;
-  background:#fffaf7;
-  box-shadow:0 12px 30px rgba(90,62,54,.14);
+  display:block;width:min(70vw,270px);aspect-ratio:1/1;object-fit:cover;
+  margin:22px auto 28px;border-radius:50%;padding:7px;
+  background:#fffaf7;box-shadow:0 12px 30px rgba(86,60,53,.16);
 }
-.date-large{font-size:15px;letter-spacing:4px;color:#8c695d}
+.date-large{font-size:15px;letter-spacing:4px;color:#8a675b}
 
-/* COUNTDOWN DI RIEPILOGO */
-.countdown{
-  display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:24px auto 0;
-}
+.countdown{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:22px auto 0}
 .time-box{
   min-width:66px;padding:14px 10px;
-  background:rgba(255,250,247,.75);
-  border-bottom:1px solid #d2b6aa;
+  background:rgba(255,250,247,.78);border-bottom:1px solid #d2b6aa;
 }
-.time-box strong{display:block;font-size:26px;font-weight:normal;color:#5a3e36}
-.time-box span{font-size:9px;letter-spacing:2px;color:#8c695d}
+.time-box strong{display:block;font-size:26px;font-weight:normal;color:#563c35}
+.time-box span{font-size:9px;letter-spacing:2px;color:#8a675b}
 
-/* CERIMONIA E RICEVIMENTO */
 .church-photo,.venue-photo{
   display:block;width:min(100%,440px);height:auto;object-fit:cover;
-  margin:24px auto;
-  background:#fffaf7;box-shadow:0 14px 32px rgba(90,62,54,.14);
+  margin:24px auto;background:#fffaf7;box-shadow:0 14px 32px rgba(86,60,53,.15);
 }
 .venue-photo{max-height:290px}
-.address{font-size:15px;line-height:1.85;color:#5c453e}
+.address{font-size:15px;line-height:1.85;color:#563e37}
 .map-link{
   display:inline-block;margin-top:18px;padding:12px 26px;
-  border:1px solid #9e7869;border-radius:2px;color:#5a3e36;
+  border:1px solid #9e7869;border-radius:2px;color:#563c35;
   text-decoration:none;font-size:12px;letter-spacing:2px;text-transform:uppercase;
-  background:rgba(255,250,247,.72);transition:background .3s,transform .3s;
+  background:rgba(255,250,247,.75);transition:background .3s,transform .3s;
 }
 .map-link:hover{background:#efe1da;transform:translateY(-1px)}
 
-/* BLOCCO ROSA CIPRIA STILE VIDEO */
-.blush-band{
-  background:#e9d6d0;
-  padding:64px 22px;
-  text-align:center;
-}
+/* FASCIA RSVP ROSA CIPRIA */
+.blush-band{background:#e7d2cc;padding:64px 22px;text-align:center}
 .blush-band .section{padding:0}
 .blush-band .section + .section::before{display:none}
 
-/* FOTO E INFO */
-.info-columns{
-  display:grid;grid-template-columns:1fr;gap:28px;
-  max-width:640px;margin:28px auto 0;
-}
+.info-columns{display:grid;grid-template-columns:1fr;gap:28px;max-width:640px;margin:28px auto 0}
 .info-item{padding:18px 12px}
-.info-item h3{
-  font-size:25px;font-weight:normal;font-style:italic;
-  margin:4px 0 10px;color:#5a3e36;
-}
+.info-item h3{font-size:25px;font-weight:normal;font-style:italic;margin:4px 0 10px;color:#563c35}
 .info-item p{font-size:14px;line-height:1.75}
 .disabled-link{
   display:inline-block;padding:11px 24px;border:1px solid #9e7869;
-  color:#5a3e36;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;
-  background:rgba(255,250,247,.75);
+  color:#563c35;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;
+  background:rgba(255,250,247,.78);
 }
 
 /* FORM RSVP */
@@ -303,16 +279,14 @@ button,input,select,textarea{font:inherit}
 .form-group{margin-bottom:18px}
 .rsvp-form label{
   display:block;margin-bottom:7px;font-size:12px;
-  letter-spacing:1.5px;text-transform:uppercase;color:#5a3e36;
+  letter-spacing:1.5px;text-transform:uppercase;color:#563c35;
 }
 .rsvp-form input,.rsvp-form select,.rsvp-form textarea{
   width:100%;padding:13px 14px;border:1px solid #cbb1a6;
-  border-radius:2px;background:#fffaf7;color:#5c453e;font-size:15px;
+  border-radius:2px;background:#fffaf7;color:#563e37;font-size:15px;
 }
 .rsvp-form textarea{min-height:92px;resize:vertical}
-.rsvp-form input:focus,.rsvp-form select:focus,.rsvp-form textarea:focus{
-  outline:1px solid #8b6659;
-}
+.rsvp-form input:focus,.rsvp-form select:focus,.rsvp-form textarea:focus{outline:1px solid #8b6659}
 .submit-button{
   display:block;width:100%;padding:16px;border:0;border-radius:2px;
   background:#6e4b45;color:#fff8f4;font-size:12px;
@@ -321,13 +295,24 @@ button,input,select,textarea{font:inherit}
 .submit-button:disabled{opacity:.6;cursor:wait}
 #rsvp-message{margin-top:16px;text-align:center;font-size:14px;line-height:1.7}
 
-/* FINALE SCURO ELEGANTE COME NEL VIDEO */
-footer{
-  padding:68px 22px;
-  text-align:center;
-  background:#432831;
-  color:#f7ebe6;
+/* FAQ A FISARMONICA */
+.faq-list{max-width:560px;margin:28px auto 0;text-align:left}
+.faq-item{border-bottom:1px solid #d5bbb0}
+.faq-question{
+  width:100%;background:none;border:0;padding:18px 4px;
+  display:flex;justify-content:space-between;align-items:center;
+  color:#563c35;font-size:15px;cursor:pointer;text-align:left;
 }
+.faq-answer{
+  display:none;padding:0 4px 18px;
+  font-size:14px;line-height:1.8;color:#6b5148;
+}
+.faq-item.open .faq-answer{display:block}
+.faq-item.open .faq-icon{transform:rotate(180deg)}
+.faq-icon{transition:transform .25s ease;font-size:13px}
+
+/* FINALE */
+footer{padding:68px 22px;text-align:center;background:#432831;color:#f7ebe6}
 footer h2{font-size:34px;font-style:italic;font-weight:normal;margin:0}
 footer .gold-line{background:#b99588}
 footer p{font-size:12px;letter-spacing:3px;margin:8px 0}
@@ -375,6 +360,7 @@ footer p{font-size:12px;letter-spacing:3px;margin:8px 0}
   </div>
 
   <img class="envelope-seal" src="envelope-seal-v2.png" alt="Sigillo V e A">
+  <div class="seal-monogram" aria-hidden="true">V &amp; A</div>
 
   <button class="envelope-hint" onclick="openInvitation()">Tocca per aprire</button>
 </div>
@@ -568,6 +554,44 @@ footer p{font-size:12px;letter-spacing:3px;margin:8px 0}
       </div>
     </section>
 
+    <section class="section">
+      <p class="kicker">Buono a sapersi</p>
+      <h2>Domande frequenti</h2>
+      <div class="glass-mark">🥂</div>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button type="button" class="faq-question" onclick="toggleFaq(this)">
+            <span>Come confermare la presenza?</span>
+            <span class="faq-icon">⌄</span>
+          </button>
+          <div class="faq-answer">
+            Compilate il modulo qui sopra indicando nome, presenza, numero di partecipanti e eventuali allergie o preferenze.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question" onclick="toggleFaq(this)">
+            <span>Dove si svolgono cerimonia e ricevimento?</span>
+            <span class="faq-icon">⌄</span>
+          </button>
+          <div class="faq-answer">
+            La cerimonia si terrà presso la Chiesa di Santa Croce a Casapesenna (CE) e il ricevimento a Villa Riflesso a Bacoli (NA).
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question" onclick="toggleFaq(this)">
+            <span>Come posso condividere foto e video?</span>
+            <span class="faq-icon">⌄</span>
+          </button>
+          <div class="faq-answer">
+            Il QR code per caricare gli scatti della giornata sarà disponibile nella sezione dedicata prima del matrimonio.
+          </div>
+        </div>
+      </div>
+    </section>
+
   </div>
 
   <footer>
@@ -580,7 +604,6 @@ footer p{font-size:12px;letter-spacing:3px;margin:8px 0}
 </main>
 
 <script>
-/* APERTURA INVITO */
 let invitationOpened = false;
 
 function openInvitation(){
@@ -608,7 +631,11 @@ function openInvitation(){
   },3900);
 }
 
-/* COUNTDOWN */
+function toggleFaq(button){
+  const item = button.closest(".faq-item");
+  item.classList.toggle("open");
+}
+
 function updateCountdown(){
   const weddingDate = new Date("2029-05-26T00:00:00+02:00").getTime();
   const now = new Date().getTime();
@@ -632,7 +659,6 @@ function updateCountdown(){
 updateCountdown();
 setInterval(updateCountdown,1000);
 
-/* INVIO CONFERMA RSVP */
 const rsvpForm = document.getElementById("rsvp-form");
 
 rsvpForm.addEventListener("submit",function(event){
