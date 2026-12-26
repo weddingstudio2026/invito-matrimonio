@@ -32,6 +32,10 @@ button,input,select,textarea{font:inherit}
   background:radial-gradient(circle at 50% 45%,#f2cfc5 0%,#dfaa9c 70%,#cb9487 100%);
   transition:opacity .7s ease;
 }
+#envelope-screen.done{
+  opacity:0!important;
+  pointer-events:none!important;
+}
 .flap-tint{
   position:absolute;
   inset:0;
@@ -122,24 +126,24 @@ button,input,select,textarea{font:inherit}
 }
 .envelope-hint{
   position:absolute;
-  z-index:30;
+  z-index:99;
   bottom:calc(8% + env(safe-area-inset-bottom));
-  padding:14px 30px;
-  border:1px solid rgba(255,245,238,.92);
+  padding:15px 32px;
+  border:1px solid rgba(255,245,238,.95);
   border-radius:30px;
-  background:rgba(76,47,42,.82);
-  backdrop-filter:blur(6px);
+  background:rgba(76,47,42,.9);
   color:#fff8f4;
   letter-spacing:2.5px;
-  font-size:11px;
+  font-size:12px;
   text-transform:uppercase;
   cursor:pointer;
-  pointer-events:auto;
+  pointer-events:auto!important;
   touch-action:manipulation;
-  -webkit-tap-highlight-color:transparent;
-  box-shadow:0 8px 24px rgba(45,22,18,.36);
-  transition:opacity .45s ease;
+  -webkit-tap-highlight-color:rgba(255,255,255,.25);
+  box-shadow:0 8px 24px rgba(45,22,18,.38);
+  transition:opacity .45s ease,transform .2s ease;
 }
+.envelope-hint:active{transform:scale(.97)}
 
 @media (max-width:600px) and (orientation:portrait){
   .envelope-base,.envelope-seal{
@@ -430,7 +434,7 @@ footer p{font-size:12px;letter-spacing:3px;margin:8px 0}
   </div>
   <div class="seal-glow" aria-hidden="true"></div>
   <div class="seal-rays" aria-hidden="true"></div>
-  <button type="button" id="open-envelope-btn" class="envelope-hint">Tocca per aprire</button>
+  <button type="button" id="open-envelope-btn" class="envelope-hint" onclick="openInvitation()">Tocca per aprire</button>
 </div>
 
 <!-- INVITO -->
@@ -538,107 +542,4 @@ footer p{font-size:12px;letter-spacing:3px;margin:8px 0}
         </iframe>
         <div class="map-footer">
           <a class="map-link"
-             href="https://www.google.com/maps/search/?api=1&query=Villa+Riflesso%2C+Via+Cuma+97%2C+Bacoli+NA"
-             target="_blank" rel="noopener">
-            Apri su Google Maps
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <div class="blush-band">
-      <section class="section" id="rsvp">
-        <p class="kicker">La vostra presenza è importante</p>
-        <h2>Confermate la vostra presenza</h2>
-        <div class="glass-mark">🥂</div>
-
-        <p class="intro">
-          Vi chiediamo gentilmente di comunicarci
-          se sarete dei nostri, compilando il modulo.
-        </p>
-
-        <form class="rsvp-form" id="rsvp-form">
-
-          <div class="form-group">
-            <label for="nome">Nome e cognome *</label>
-            <input type="text" id="nome" name="nome" autocomplete="name" required>
-          </div>
-
-          <div class="form-group">
-            <label for="presenza">Confermate la vostra presenza? *</label>
-            <select id="presenza" name="presenza" required>
-              <option value="">Selezionate una risposta</option>
-              <option value="Sì, ci sarò">Sì, ci sarò</option>
-              <option value="No, non potrò esserci">No, non potrò esserci</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label for="numero_partecipanti">Numero totale di partecipanti *</label>
-            <input type="number" id="numero_partecipanti"
-                   name="numero_partecipanti" min="0" max="20" value="1" required>
-          </div>
-
-          <div class="form-group">
-            <label for="allergie_intolleranze">Allergie o intolleranze alimentari</label>
-            <textarea id="allergie_intolleranze" name="allergie_intolleranze"
-                      placeholder="Segnalate eventuali allergie o intolleranze"></textarea>
-          </div>
-
-          <div class="form-group">
-            <label for="preferenze_alimentari">Preferenze alimentari</label>
-            <textarea id="preferenze_alimentari" name="preferenze_alimentari"
-                      placeholder="Eventuali preferenze alimentari"></textarea>
-          </div>
-
-          <div class="form-group">
-            <label for="comunicazioni">Altre comunicazioni</label>
-            <textarea id="comunicazioni" name="comunicazioni"
-                      placeholder="Scrivete qui eventuali comunicazioni"></textarea>
-          </div>
-
-          <button class="submit-button" id="submit-button" type="submit">
-            Invia la conferma
-          </button>
-
-          <div id="rsvp-message" aria-live="polite"></div>
-        </form>
-      </section>
-    </div>
-
-    <section class="section">
-      <p class="kicker">Condividiamo la felicità</p>
-      <h2>Un giorno da ricordare</h2>
-
-      <div class="info-columns">
-        <div class="info-item">
-          <h3>Le nostre foto</h3>
-          <p>
-            Caricate qui foto e video della giornata:
-            arriveranno direttamente nella cartella
-            <strong>matrimonio</strong> del nostro Drive.
-          </p>
-
-          <div class="upload-box">
-            <input
-              type="text"
-              id="upload-guest"
-              class="upload-guest-input"
-              placeholder="Il tuo nome (opzionale)"
-              autocomplete="name">
-            <input
-              type="file"
-              id="media-file-input"
-              accept="image/*,video/*"
-              multiple
-              hidden>
-            <button type="button" id="upload-media-btn" class="upload-button">
-              Carica foto e video
-            </button>
-          </div>
-          <div id="upload-status" aria-live="polite"></div>
-        </div>
-
-        <div class="info-item">
-          <h3>Grazie di cuore</h3>
-          <p>
+             href="
