@@ -30,11 +30,10 @@ button,input,select,textarea{font:inherit}
   justify-content:center;
   overflow:hidden;
   background:radial-gradient(circle at 50% 45%,#f2cfc5 0%,#dfaa9c 70%,#cb9487 100%);
-  transition:opacity .45s ease,transform .55s ease;
+  transition:opacity .7s ease;
 }
-#envelope-screen.opening{
+#envelope-screen.fade-out{
   opacity:0;
-  transform:scale(1.06);
   pointer-events:none;
 }
 .flap-tint{
@@ -142,12 +141,78 @@ button,input,select,textarea{font:inherit}
   touch-action:manipulation;
   -webkit-tap-highlight-color:rgba(255,255,255,.25);
   box-shadow:0 8px 24px rgba(45,22,18,.38);
+  transition:opacity .45s ease,transform .2s ease;
 }
 .envelope-hint:active{transform:scale(.97)}
 
+@media (max-width:600px) and (orientation:portrait){
+  .envelope-base,.envelope-seal{
+    transform:scale(1.85);
+  }
+  #envelope-screen.opening .envelope-seal{
+    animation:sealFlareMobile 1.45s cubic-bezier(.22,.8,.25,1) forwards;
+  }
+  #envelope-screen.opening .envelope-base{
+    animation:envFadeOutMobile 1.35s ease-in .2s forwards;
+  }
+  @keyframes sealFlareMobile{
+    0%{transform:scale(1.85);filter:brightness(1)}
+    35%{transform:scale(1.98);filter:brightness(1.85) drop-shadow(0 0 26px rgba(255,214,138,.95))}
+    100%{transform:scale(2.25);opacity:0;filter:brightness(2.6)}
+  }
+  @keyframes envFadeOutMobile{
+    0%{opacity:1;transform:scale(1.85)}
+    60%{opacity:.75;transform:scale(1.94)}
+    100%{opacity:0;transform:scale(2.05)}
+  }
+}
+
+#envelope-screen.opening .envelope-hint{
+  opacity:0;
+  pointer-events:none;
+}
+#envelope-screen.opening .flap-tint{
+  opacity:0;
+  transition:opacity .7s ease;
+}
+#envelope-screen.opening .envelope-seal{
+  animation:sealFlare 1.45s cubic-bezier(.22,.8,.25,1) forwards;
+}
+#envelope-screen.opening .seal-glow{
+  animation:glowExpand 1.55s cubic-bezier(.16,.85,.24,1) forwards;
+}
+#envelope-screen.opening .seal-rays{
+  animation:raysSpin 1.55s ease-out forwards;
+}
+#envelope-screen.opening .envelope-base{
+  animation:envFadeOut 1.35s ease-in .2s forwards;
+}
+
+@keyframes sealFlare{
+  0%{transform:scale(1.55);filter:brightness(1)}
+  35%{transform:scale(1.68);filter:brightness(1.85) drop-shadow(0 0 26px rgba(255,214,138,.95))}
+  100%{transform:scale(1.95);opacity:0;filter:brightness(2.6)}
+}
+@keyframes glowExpand{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.35)}
+  30%{opacity:1;transform:translate(-50%,-50%) scale(3)}
+  75%{opacity:.92;transform:translate(-50%,-50%) scale(10)}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(17)}
+}
+@keyframes raysSpin{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.25) rotate(0deg)}
+  35%{opacity:.95;transform:translate(-50%,-50%) scale(3.6) rotate(28deg)}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(12.5) rotate(68deg)}
+}
+@keyframes envFadeOut{
+  0%{opacity:1;transform:scale(1.55)}
+  60%{opacity:.75;transform:scale(1.64)}
+  100%{opacity:0;transform:scale(1.74)}
+}
+
 /* SITO */
 #site{display:none;position:relative;z-index:1}
-#site.visible{display:block;animation:siteFadeIn .55s ease forwards}
+#site.visible{display:block;animation:siteFadeIn .75s ease forwards}
 @keyframes siteFadeIn{
   from{opacity:0;transform:translateY(10px)}
   to{opacity:1;transform:translateY(0)}
@@ -310,6 +375,7 @@ button,input,select,textarea{font:inherit}
   border-radius:2px;background:#fffaf7;color:#563e37;font-size:15px;
 }
 .rsvp-form textarea{min-height:92px;resize:vertical}
+.rsvp-form input:focus,.rsvp-form select:focus,.rsvp-form textarea:focus{outline:1px solid #8b6659}
 .submit-button{
   display:block;width:100%;padding:16px;border:0;border-radius:2px;
   background:#6e4b45;color:#fff8f4;font-size:12px;
@@ -341,7 +407,7 @@ footer p{font-size:12px;letter-spacing:3px;margin:8px 0}
 
 <body>
 
-<!-- BUSTA RAVVICINATA -->
+<!-- BUSTA RAVVICINATA CON BAGLIORE DORATO -->
 <div id="envelope-screen" role="dialog" aria-label="Apertura invito">
   <img id="env-base" class="envelope-base" src="envelope-base-v2.png" alt="Corpo della busta">
   <div class="flap-tint" aria-hidden="true"></div>
@@ -639,24 +705,31 @@ function openInvitation(){
 
   const envelope = document.getElementById("envelope-screen");
   const site = document.getElementById("site");
-  const btn = document.getElementById("open-envelope-btn");
-
-  if(btn) btn.textContent = "Apertura in corso...";
-  if(site){
-    site.style.display = "block";
-    site.classList.add("visible");
-    window.scrollTo(0,0);
-  }
-  initSectionTransitions();
 
   if(envelope){
     envelope.classList.add("opening");
-    setTimeout(function(){
-      if(envelope && envelope.parentNode){
-        envelope.parentNode.removeChild(envelope);
-      }
-    }, 460);
   }
+
+  setTimeout(function(){
+    if(site){
+      site.style.display = "block";
+      site.classList.add("visible");
+      window.scrollTo(0,0);
+    }
+    initSectionTransitions();
+  }, 650);
+
+  setTimeout(function(){
+    if(envelope){
+      envelope.classList.add("fade-out");
+    }
+  }, 1150);
+
+  setTimeout(function(){
+    if(envelope && envelope.parentNode){
+      envelope.parentNode.removeChild(envelope);
+    }
+  }, 1880);
 }
 
 function updateCountdown(){
