@@ -218,6 +218,31 @@ button,input,select,textarea{font:inherit}
   to{opacity:1;transform:translateY(0)}
 }
 
+/* CONTROLLO MUSICA IN ALTO A DESTRA */
+.music-toggle{
+  position:fixed;
+  top:calc(18px + env(safe-area-inset-top));
+  right:18px;
+  z-index:900;
+  display:none;
+  align-items:center;
+  gap:8px;
+  padding:10px 15px;
+  border:1px solid rgba(158,120,105,.55);
+  border-radius:30px;
+  background:rgba(67,40,49,.9);
+  color:#fff8f4;
+  font-size:11px;
+  letter-spacing:1.8px;
+  text-transform:uppercase;
+  cursor:pointer;
+  box-shadow:0 8px 24px rgba(45,22,18,.28);
+  transition:transform .2s ease,background .25s ease,opacity .35s ease;
+}
+.music-toggle.visible{display:inline-flex}
+.music-toggle:hover{background:#56333e;transform:translateY(-1px)}
+.music-toggle.muted{opacity:.75}
+
 /* TRANSIZIONI PARTICOLARI TRA LE SEZIONI */
 .reveal{
   opacity:0;
@@ -420,6 +445,13 @@ footer p{font-size:12px;letter-spacing:3px;margin:8px 0}
   <div class="seal-rays" aria-hidden="true"></div>
   <button type="button" id="open-envelope-btn" class="envelope-hint" onclick="openInvitation()">Tocca per aprire</button>
 </div>
+
+<!-- CONTROLLO MUSICA IN ALTO A DESTRA + PLAYER YOUTUBE NASCOSTO -->
+<button type="button" id="music-toggle-btn" class="music-toggle" aria-label="Attiva o disattiva musica">
+  <span id="music-icon">♪</span>
+  <span id="music-label">Musica ON</span>
+</button>
+<div id="yt-music-player" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;left:-9999px;top:-9999px;"></div>
 
 <!-- INVITO -->
 <main id="site">
@@ -647,6 +679,11 @@ footer p{font-size:12px;letter-spacing:3px;margin:8px 0}
 
 <script>
 let invitationOpened = false;
+const YT_VIDEO_ID = "ngq5Aw0Q6rQ";
+let ytPlayer = null;
+let ytReady = false;
+let musicPlaying = false;
+let pendingPlayAfterOpen = false;
 
 (function checkEnvelopeImages(){
   const screen = document.getElementById("envelope-screen");
@@ -676,6 +713,91 @@ let invitationOpened = false;
 
   attachFallback(base, candidates.base, true);
   attachFallback(seal, candidates.seal, false);
+})();
+
+(function loadYouTubeIframeAPI(){
+  if(window.YT && window.YT.Player){
+    initYouTubePlayer();
+    return;
+  }
+  const tag = document.createElement("script");
+  tag.src = "https://www.youtube.com/iframe_api";
+  document.head.appendChild(tag);
+})();
+
+function initYouTubePlayer(){
+  if(ytPlayer) return;
+  ytPlayer = new YT.Player("yt-music-player", {
+    videoId: YT_VIDEO_ID,
+    playerVars: {
+      autoplay: 0,
+      controls: 0,
+      loop: 1,
+      playlist: YT_VIDEO_ID,
+      rel: 0,
+      playsinline: 1
+    },
+    events: {
+      onReady: function(){
+        ytReady = true;
+        ytPlayer.setVolume(45);
+        if(pendingPlayAfterOpen){
+          pendingPlayAfterOpen = false;
+          startBackgroundMusic();
+        }
+      },
+      onStateChange: function(event){
+        if(event.data === YT.PlayerState.PLAYING){
+          musicPlaying = true;
+          updateMusicButton(true);
+        }else if(event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.ENDED){
+          musicPlaying = false;
+          updateMusicButton(false);
+        }
+      }
+    }
+  });
+}
+
+window.onYouTubeIframeAPIReady = initYouTubePlayer;
+
+function updateMusicButton(isPlaying){
+  const btn = document.getElementById("music-toggle-btn");
+  const label = document.getElementById("music-label");
+  if(!btn || !label) return;
+  btn.classList.add("visible");
+  btn.classList.toggle("muted", !isPlaying);
+  label.textContent = isPlaying ? "Musica ON" : "Musica OFF";
+}
+
+function startBackgroundMusic(){
+  updateMusicButton(false);
+  if(!ytReady || !ytPlayer){
+    pendingPlayAfterOpen = true;
+    return;
+  }
+  try{
+    ytPlayer.unMute();
+    ytPlayer.setVolume(45);
+    ytPlayer.playVideo();
+  }catch(e){
+    updateMusicButton(false);
+  }
+}
+
+(function bindMusicToggle(){
+  const btn = document.getElementById("music-toggle-btn");
+  if(!btn) return;
+  btn.addEventListener("click", function(){
+    if(!ytReady || !ytPlayer) return;
+    if(musicPlaying){
+      ytPlayer.pauseVideo();
+    }else{
+      ytPlayer.unMute();
+      ytPlayer.setVolume(45);
+      ytPlayer.playVideo();
+    }
+  });
 })();
 
 function initSectionTransitions(){
@@ -717,6 +839,7 @@ function openInvitation(){
       window.scrollTo(0,0);
     }
     initSectionTransitions();
+    startBackgroundMusic();
   }, 650);
 
   setTimeout(function(){
