@@ -370,4 +370,141 @@ button,input,select,textarea{font:inherit}
   cursor:pointer;
   transition:background .25s ease,opacity .25s ease;
 }
-.upload-button:hover{background:#5a3
+.upload-button:hover{background:#5a3c37}
+.upload-button:disabled{opacity:.6;cursor:wait}
+#upload-status{
+  margin-top:8px;
+  font-size:13px;
+  line-height:1.6;
+  color:#563e37;
+  min-height:18px;
+}
+
+/* FORM RSVP */
+.rsvp-form{max-width:500px;margin:28px auto 0;text-align:left}
+.form-group{margin-bottom:18px}
+.rsvp-form label{
+  display:block;margin-bottom:7px;font-size:12px;
+  letter-spacing:1.5px;text-transform:uppercase;color:#563c35;
+}
+.rsvp-form input,.rsvp-form select,.rsvp-form textarea{
+  width:100%;padding:13px 14px;border:1px solid #cbb1a6;
+  border-radius:2px;background:#fffaf7;color:#563e37;font-size:15px;
+}
+.rsvp-form textarea{min-height:92px;resize:vertical}
+.rsvp-form input:focus,.rsvp-form select:focus,.rsvp-form textarea:focus{outline:1px solid #8b6659}
+.submit-button{
+  display:block;width:100%;padding:16px;border:0;border-radius:2px;
+  background:#6e4b45;color:#fff8f4;font-size:12px;
+  letter-spacing:2.5px;text-transform:uppercase;cursor:pointer;
+}
+.submit-button:disabled{opacity:.6;cursor:wait}
+#rsvp-message{margin-top:16px;text-align:center;font-size:14px;line-height:1.7}
+
+/* FINALE */
+footer{padding:68px 22px;text-align:center;background:#432831;color:#f7ebe6}
+footer h2{font-size:34px;font-style:italic;font-weight:normal;margin:0}
+footer .gold-line{background:#b99588}
+footer p{font-size:12px;letter-spacing:3px;margin:8px 0}
+
+@media(min-width:650px){
+  .info-columns{grid-template-columns:repeat(2,1fr)}
+  .section{padding:78px 32px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important;
+    scroll-behavior:auto!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- BUSTA RAVVICINATA CON BAGLIORE DORATO -->
+<div id="envelope-screen">
+  <img id="env-base" class="envelope-base" src="envelope-base-v2.png" alt="Corpo della busta">
+  <div class="flap-tint" aria-hidden="true"></div>
+  <img id="env-seal" class="envelope-seal" src="envelope-seal-v2.png" alt="Sigillo V e A">
+  <div class="envelope-fallback">
+    <p style="font-size:11px;letter-spacing:3px;text-transform:uppercase">26 Maggio 2029</p>
+    <h2 style="font-style:italic;font-weight:normal;font-size:32px;margin:10px 0">Vincenzo &amp; Angela</h2>
+    <p style="font-size:12px;opacity:.85">Immagine busta non trovata nel percorso corrente</p>
+  </div>
+  <div class="seal-glow" aria-hidden="true"></div>
+  <div class="seal-rays" aria-hidden="true"></div>
+  <button type="button" id="open-envelope-btn" class="envelope-hint">Tocca per aprire</button>
+</div>
+
+<!-- INVITO -->
+<main id="site">
+
+  <section class="hero">
+    <img class="hero-image" src="IMG_5245.jpeg" alt="Lanterne">
+
+    <div class="hero-content">
+      <p class="hero-kicker">Il nostro matrimonio</p>
+      <h1>Vincenzo<br>& Angela</h1>
+      <p class="hero-date">26 MAGGIO 2029</p>
+
+      <div class="hero-countdown" aria-label="Conto alla rovescia in copertina">
+        <div class="hero-time"><strong id="hero-days">--</strong><span>GIORNI</span></div>
+        <div class="hero-time"><strong id="hero-hours">--</strong><span>ORE</span></div>
+        <div class="hero-time"><strong id="hero-minutes">--</strong><span>MINUTI</span></div>
+        <div class="hero-time"><strong id="hero-seconds">--</strong><span>SECONDI</span></div>
+      </div>
+
+      <p class="scroll-note">Con gioia vi invitiamo a scoprire il nostro giorno</p>
+      <div class="scroll-chevron">⌄</div>
+    </div>
+  </section>
+
+  <div class="editorial-sheet">
+
+    <section class="section">
+      <p class="kicker">Una giornata speciale</p>
+      <h2>Finalmente insieme</h2>
+      <div class="glass-mark">🥂</div>
+
+      <img class="couple-photo" src="IMG_4805.jpeg" alt="Vincenzo e Angela">
+
+      <p class="intro">
+        Ci sono momenti che diventano ricordi per tutta la vita.
+        Con immensa gioia desideriamo condividere con voi
+        il giorno più importante della nostra storia.
+        <br><br>
+        Saremo felici di avervi accanto per festeggiare
+        questo nuovo capitolo insieme.
+      </p>
+
+      <div class="gold-line"></div>
+      <p class="date-large">26 · 05 · 2029</p>
+    </section>
+
+    <section class="section">
+      <p class="kicker">Il momento più importante</p>
+      <h2>La cerimonia</h2>
+      <div class="glass-mark">🥂</div>
+
+      <img class="church-photo"
+           src="7F367A55-BBA0-4DE4-B357-BC91F3653909.png"
+           alt="Chiesa di Santa Croce a Casapesenna">
+
+      <h3 style="font-size:23px;font-weight:normal">Chiesa di Santa Croce</h3>
+
+      <p class="address">
+        Via Agostino Petrillo 30<br>
+        81030 Casapesenna (CE)
+      </p>
+
+      <div class="map-card">
+        <iframe
+          class="map-embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Mappa Chiesa di Santa Croce a Casapesenna"
+          src="https://www.google.com/maps?q=Chiesa+di+Santa+Croce,+Via+Agostino+Petrillo+30,+Casapesenna&output=embed">
+        </iframe>
+        <div class="map-footer">
