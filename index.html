@@ -24,18 +24,22 @@ button,input,select,textarea{font:inherit}
   width:100%;
   height:100dvh;
   min-height:100svh;
-  z-index:20;
+  z-index:999;
   display:flex;
   align-items:center;
   justify-content:center;
   overflow:hidden;
   background:radial-gradient(circle at 50% 45%,#f2cfc5 0%,#dfaa9c 70%,#cb9487 100%);
-  transition:opacity .55s ease;
+  transition:opacity .5s ease,transform .65s cubic-bezier(.22,.8,.25,1),visibility .5s ease;
+}
+#envelope-screen.opening{
+  transform:scale(1.08);
 }
 #envelope-screen.done{
   opacity:0!important;
   visibility:hidden!important;
   pointer-events:none!important;
+  display:none!important;
 }
 .flap-tint{
   position:absolute;
@@ -127,7 +131,7 @@ button,input,select,textarea{font:inherit}
 }
 .envelope-hint{
   position:absolute;
-  z-index:99;
+  z-index:1005;
   bottom:calc(8% + env(safe-area-inset-bottom));
   padding:15px 32px;
   border:1px solid rgba(255,245,238,.95);
@@ -151,10 +155,10 @@ button,input,select,textarea{font:inherit}
     transform:scale(1.85);
   }
   #envelope-screen.opening .envelope-seal{
-    animation:sealFlareMobile 1.15s cubic-bezier(.22,.8,.25,1) forwards;
+    animation:sealFlareMobile .95s cubic-bezier(.22,.8,.25,1) forwards;
   }
   #envelope-screen.opening .envelope-base{
-    animation:envFadeOutMobile 1.1s ease-in .1s forwards;
+    animation:envFadeOutMobile .9s ease-in .08s forwards;
   }
   @keyframes sealFlareMobile{
     0%{transform:scale(1.85);filter:brightness(1)}
@@ -174,19 +178,19 @@ button,input,select,textarea{font:inherit}
 }
 #envelope-screen.opening .flap-tint{
   opacity:0;
-  transition:opacity .5s ease;
+  transition:opacity .45s ease;
 }
 #envelope-screen.opening .envelope-seal{
-  animation:sealFlare 1.15s cubic-bezier(.22,.8,.25,1) forwards;
+  animation:sealFlare .95s cubic-bezier(.22,.8,.25,1) forwards;
 }
 #envelope-screen.opening .seal-glow{
-  animation:glowExpand 1.2s cubic-bezier(.16,.85,.24,1) forwards;
+  animation:glowExpand 1s cubic-bezier(.16,.85,.24,1) forwards;
 }
 #envelope-screen.opening .seal-rays{
-  animation:raysSpin 1.2s ease-out forwards;
+  animation:raysSpin 1s ease-out forwards;
 }
 #envelope-screen.opening .envelope-base{
-  animation:envFadeOut 1.1s ease-in .1s forwards;
+  animation:envFadeOut .9s ease-in .08s forwards;
 }
 
 @keyframes sealFlare{
@@ -213,10 +217,36 @@ button,input,select,textarea{font:inherit}
 
 /* SITO */
 #site{display:none;position:relative;z-index:1}
-#site.visible{display:block;animation:siteFadeIn .6s ease forwards}
+#site.visible{display:block;animation:siteFadeIn .65s ease forwards}
 @keyframes siteFadeIn{
-  from{opacity:0}
-  to{opacity:1}
+  from{opacity:0;transform:translateY(14px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* TRANSIZIONI PARTICOLARI TRA LE SEZIONI */
+.reveal{
+  opacity:0;
+  transform:translateY(30px) scale(.985);
+  filter:blur(4px);
+  transition:
+    opacity .85s cubic-bezier(.22,.8,.25,1),
+    transform .95s cubic-bezier(.22,.8,.25,1),
+    filter .85s ease;
+  will-change:opacity,transform,filter;
+}
+.reveal.reveal-left{
+  transform:translateX(-26px) translateY(16px);
+}
+.reveal.reveal-right{
+  transform:translateX(26px) translateY(16px);
+}
+.reveal.reveal-seal{
+  transform:scale(.92) translateY(20px);
+}
+.reveal.is-visible{
+  opacity:1;
+  transform:translate3d(0,0,0) scale(1);
+  filter:blur(0);
 }
 
 /* COPERTINA */
@@ -264,6 +294,11 @@ button,input,select,textarea{font:inherit}
 .scroll-chevron{
   color:#fff9f4;margin-top:6px;font-size:18px;
   text-shadow:0 2px 12px rgba(0,0,0,.5);
+  animation:chevronFloat 2.2s ease-in-out infinite;
+}
+@keyframes chevronFloat{
+  0%,100%{transform:translateY(0);opacity:.85}
+  50%{transform:translateY(6px);opacity:1}
 }
 
 /* CORPO CONTINUO */
@@ -275,8 +310,8 @@ button,input,select,textarea{font:inherit}
   padding:64px 22px;text-align:center;
 }
 .section + .section::before{
-  content:"";display:block;width:1px;height:36px;margin:0 auto 42px;
-  background:linear-gradient(to bottom,transparent,#c7a599,transparent);
+  content:"";display:block;width:1px;height:44px;margin:0 auto 44px;
+  background:linear-gradient(to bottom,transparent,#c7a599 45%,rgba(218,176,118,.85) 50%,#c7a599 55%,transparent);
 }
 .kicker{font-size:10px;letter-spacing:3.5px;text-transform:uppercase;color:#997669}
 .section h2{
@@ -417,6 +452,7 @@ footer p{font-size:12px;letter-spacing:3px;margin:8px 0}
     transition-duration:.01ms!important;
     scroll-behavior:auto!important;
   }
+  .reveal{opacity:1;transform:none;filter:none}
 }
 </style>
 </head>
@@ -424,14 +460,13 @@ footer p{font-size:12px;letter-spacing:3px;margin:8px 0}
 <body>
 
 <!-- BUSTA RAVVICINATA CON BAGLIORE DORATO -->
-<div id="envelope-screen">
+<div id="envelope-screen" role="dialog" aria-label="Apertura invito">
   <img id="env-base" class="envelope-base" src="envelope-base-v2.png" alt="Corpo della busta">
   <div class="flap-tint" aria-hidden="true"></div>
   <img id="env-seal" class="envelope-seal" src="envelope-seal-v2.png" alt="Sigillo V e A">
   <div class="envelope-fallback">
     <p style="font-size:11px;letter-spacing:3px;text-transform:uppercase">26 Maggio 2029</p>
     <h2 style="font-style:italic;font-weight:normal;font-size:32px;margin:10px 0">Vincenzo &amp; Angela</h2>
-    <p style="font-size:12px;opacity:.85">Immagine busta non trovata nel percorso corrente</p>
   </div>
   <div class="seal-glow" aria-hidden="true"></div>
   <div class="seal-rays" aria-hidden="true"></div>
@@ -463,12 +498,12 @@ footer p{font-size:12px;letter-spacing:3px;margin:8px 0}
 
   <div class="editorial-sheet">
 
-    <section class="section">
+    <section class="section reveal">
       <p class="kicker">Una giornata speciale</p>
       <h2>Finalmente insieme</h2>
       <div class="glass-mark">🥂</div>
 
-      <img class="couple-photo" src="IMG_4805.jpeg" alt="Vincenzo e Angela">
+      <img class="couple-photo reveal reveal-seal" src="IMG_4805.jpeg" alt="Vincenzo e Angela">
 
       <p class="intro">
         Ci sono momenti che diventano ricordi per tutta la vita.
@@ -483,12 +518,12 @@ footer p{font-size:12px;letter-spacing:3px;margin:8px 0}
       <p class="date-large">26 · 05 · 2029</p>
     </section>
 
-    <section class="section">
+    <section class="section reveal">
       <p class="kicker">Il momento più importante</p>
       <h2>La cerimonia</h2>
       <div class="glass-mark">🥂</div>
 
-      <img class="church-photo"
+      <img class="church-photo reveal reveal-seal"
            src="7F367A55-BBA0-4DE4-B357-BC91F3653909.png"
            alt="Chiesa di Santa Croce a Casapesenna">
 
@@ -499,7 +534,7 @@ footer p{font-size:12px;letter-spacing:3px;margin:8px 0}
         81030 Casapesenna (CE)
       </p>
 
-      <div class="map-card">
+      <div class="map-card reveal">
         <iframe
           class="map-embed"
           loading="lazy"
@@ -508,3 +543,227 @@ footer p{font-size:12px;letter-spacing:3px;margin:8px 0}
           src="https://www.google.com/maps?q=Chiesa+di+Santa+Croce,+Via+Agostino+Petrillo+30,+Casapesenna&output=embed">
         </iframe>
         <div class="map-footer">
+          <a class="map-link"
+             href="https://www.google.com/maps/search/?api=1&query=Chiesa+di+Santa+Croce%2C+Via+Agostino+Petrillo+30%2C+Casapesenna"
+             target="_blank" rel="noopener">
+            Apri su Google Maps
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <p class="kicker">Continuiamo a festeggiare</p>
+      <h2>Il ricevimento</h2>
+      <div class="glass-mark">🥂</div>
+
+      <img class="venue-photo reveal reveal-seal"
+           src="24993_068f8ab73c0809bcaa9a49832ca5ec18cfeb3da8.jpeg"
+           alt="Villa Riflesso">
+
+      <h3 style="font-size:25px;font-weight:normal">Villa Riflesso</h3>
+
+      <p class="address">
+        Via Cuma 97<br>
+        Bacoli (NA)
+      </p>
+
+      <div class="map-card reveal">
+        <iframe
+          class="map-embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Mappa Villa Riflesso a Bacoli"
+          src="https://www.google.com/maps?q=Villa+Riflesso,+Via+Cuma+97,+Bacoli+NA&output=embed">
+        </iframe>
+        <div class="map-footer">
+          <a class="map-link"
+             href="https://www.google.com/maps/search/?api=1&query=Villa+Riflesso%2C+Via+Cuma+97%2C+Bacoli+NA"
+             target="_blank" rel="noopener">
+            Apri su Google Maps
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="blush-band">
+      <section class="section reveal" id="rsvp">
+        <p class="kicker">La vostra presenza è importante</p>
+        <h2>Confermate la vostra presenza</h2>
+        <div class="glass-mark">🥂</div>
+
+        <p class="intro">
+          Vi chiediamo gentilmente di comunicarci
+          se sarete dei nostri, compilando il modulo.
+        </p>
+
+        <form class="rsvp-form" id="rsvp-form">
+
+          <div class="form-group">
+            <label for="nome">Nome e cognome *</label>
+            <input type="text" id="nome" name="nome" autocomplete="name" required>
+          </div>
+
+          <div class="form-group">
+            <label for="presenza">Confermate la vostra presenza? *</label>
+            <select id="presenza" name="presenza" required>
+              <option value="">Selezionate una risposta</option>
+              <option value="Sì, ci sarò">Sì, ci sarò</option>
+              <option value="No, non potrò esserci">No, non potrò esserci</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="numero_partecipanti">Numero totale di partecipanti *</label>
+            <input type="number" id="numero_partecipanti"
+                   name="numero_partecipanti" min="0" max="20" value="1" required>
+          </div>
+
+          <div class="form-group">
+            <label for="allergie_intolleranze">Allergie o intolleranze alimentari</label>
+            <textarea id="allergie_intolleranze" name="allergie_intolleranze"
+                      placeholder="Segnalate eventuali allergie o intolleranze"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="preferenze_alimentari">Preferenze alimentari</label>
+            <textarea id="preferenze_alimentari" name="preferenze_alimentari"
+                      placeholder="Eventuali preferenze alimentari"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="comunicazioni">Altre comunicazioni</label>
+            <textarea id="comunicazioni" name="comunicazioni"
+                      placeholder="Scrivete qui eventuali comunicazioni"></textarea>
+          </div>
+
+          <button class="submit-button" id="submit-button" type="submit">
+            Invia la conferma
+          </button>
+
+          <div id="rsvp-message" aria-live="polite"></div>
+        </form>
+      </section>
+    </div>
+
+    <section class="section reveal">
+      <p class="kicker">Condividiamo la felicità</p>
+      <h2>Un giorno da ricordare</h2>
+
+      <div class="info-columns">
+        <div class="info-item reveal reveal-left">
+          <h3>Regalateci un ricordo</h3>
+          <p>
+            condividete con noi le foto e i video del NOSTRO giorno
+          </p>
+
+          <div class="upload-box">
+            <input
+              type="text"
+              id="upload-guest"
+              class="upload-guest-input"
+              placeholder="Il tuo nome (opzionale)"
+              autocomplete="name">
+            <input
+              type="file"
+              id="media-file-input"
+              accept="image/*,video/*"
+              multiple
+              hidden>
+            <button type="button" id="upload-media-btn" class="upload-button">
+              Carica foto e video
+            </button>
+          </div>
+          <div id="upload-status" aria-live="polite"></div>
+        </div>
+
+        <div class="info-item reveal reveal-right">
+          <h3>Grazie di cuore</h3>
+          <p>
+            Il regalo più bello sarà condividere
+            con voi questa giornata speciale.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <footer class="reveal">
+    <h2>Vincenzo & Angela</h2>
+    <div class="gold-line"></div>
+    <p>26 MAGGIO 2029</p>
+    <p>VI ASPETTIAMO!</p>
+  </footer>
+
+</main>
+
+<script>
+let invitationOpened = false;
+
+(function checkEnvelopeImages(){
+  const screen = document.getElementById("envelope-screen");
+  const base = document.getElementById("env-base");
+  const seal = document.getElementById("env-seal");
+
+  const candidates = {
+    base: ["envelope-base-v2.png", "envelope-base-v2.PNG", "envelope-base-v2.jpg", "assets/envelope-base-v2.png"],
+    seal: ["envelope-seal-v2.png", "envelope-seal-v2.PNG", "envelope-seal-v2.jpg", "assets/envelope-seal-v2.png"]
+  };
+
+  function attachFallback(img, list, isBase){
+    let idx = 0;
+    let loaded = false;
+
+    img.addEventListener("load", function(){
+      loaded = true;
+      img.style.display = "";
+      if(isBase) screen.classList.remove("img-error");
+    });
+
+    img.addEventListener("error", function(){
+      idx += 1;
+      if(idx < list.length){
+        img.src = list[idx];
+      }else if(isBase){
+        screen.classList.add("img-error");
+      }
+    });
+
+    setTimeout(function(){
+      if(!loaded && img.complete && img.naturalWidth === 0){
+        img.dispatchEvent(new Event("error"));
+      }
+    }, 1500);
+  }
+
+  attachFallback(base, candidates.base, true);
+  attachFallback(seal, candidates.seal, false);
+})();
+
+function initSectionTransitions(){
+  const items = document.querySelectorAll(".reveal");
+  if(!items.length) return;
+
+  if(!("IntersectionObserver" in window)){
+    items.forEach(function(el){ el.classList.add("is-visible"); });
+    return;
+  }
+
+  const observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.14,
+    rootMargin: "0px 0px -40px 0px"
+  });
+
+  items.forEach(function(el){ observer.observe(el); });
+}
+
+function openInvitation(){
+  if
