@@ -24,22 +24,18 @@ button,input,select,textarea{font:inherit}
   width:100%;
   height:100dvh;
   min-height:100svh;
-  z-index:999;
+  z-index:9999;
   display:flex;
   align-items:center;
   justify-content:center;
   overflow:hidden;
   background:radial-gradient(circle at 50% 45%,#f2cfc5 0%,#dfaa9c 70%,#cb9487 100%);
-  transition:opacity .5s ease,transform .65s cubic-bezier(.22,.8,.25,1),visibility .5s ease;
+  transition:opacity .45s ease,transform .55s ease;
 }
 #envelope-screen.opening{
-  transform:scale(1.08);
-}
-#envelope-screen.done{
-  opacity:0!important;
-  visibility:hidden!important;
-  pointer-events:none!important;
-  display:none!important;
+  opacity:0;
+  transform:scale(1.06);
+  pointer-events:none;
 }
 .flap-tint{
   position:absolute;
@@ -131,123 +127,45 @@ button,input,select,textarea{font:inherit}
 }
 .envelope-hint{
   position:absolute;
-  z-index:1005;
+  z-index:10050;
   bottom:calc(8% + env(safe-area-inset-bottom));
   padding:15px 32px;
   border:1px solid rgba(255,245,238,.95);
   border-radius:30px;
-  background:rgba(76,47,42,.92);
+  background:rgba(76,47,42,.94);
   color:#fff8f4;
   letter-spacing:2.5px;
   font-size:12px;
   text-transform:uppercase;
   cursor:pointer;
-  pointer-events:auto!important;
+  pointer-events:auto;
   touch-action:manipulation;
   -webkit-tap-highlight-color:rgba(255,255,255,.25);
   box-shadow:0 8px 24px rgba(45,22,18,.38);
-  transition:opacity .35s ease,transform .2s ease;
 }
 .envelope-hint:active{transform:scale(.97)}
 
-@media (max-width:600px) and (orientation:portrait){
-  .envelope-base,.envelope-seal{
-    transform:scale(1.85);
-  }
-  #envelope-screen.opening .envelope-seal{
-    animation:sealFlareMobile .95s cubic-bezier(.22,.8,.25,1) forwards;
-  }
-  #envelope-screen.opening .envelope-base{
-    animation:envFadeOutMobile .9s ease-in .08s forwards;
-  }
-  @keyframes sealFlareMobile{
-    0%{transform:scale(1.85);filter:brightness(1)}
-    35%{transform:scale(1.98);filter:brightness(1.85) drop-shadow(0 0 26px rgba(255,214,138,.95))}
-    100%{transform:scale(2.25);opacity:0;filter:brightness(2.6)}
-  }
-  @keyframes envFadeOutMobile{
-    0%{opacity:1;transform:scale(1.85)}
-    60%{opacity:.75;transform:scale(1.94)}
-    100%{opacity:0;transform:scale(2.05)}
-  }
-}
-
-#envelope-screen.opening .envelope-hint{
-  opacity:0;
-  pointer-events:none;
-}
-#envelope-screen.opening .flap-tint{
-  opacity:0;
-  transition:opacity .45s ease;
-}
-#envelope-screen.opening .envelope-seal{
-  animation:sealFlare .95s cubic-bezier(.22,.8,.25,1) forwards;
-}
-#envelope-screen.opening .seal-glow{
-  animation:glowExpand 1s cubic-bezier(.16,.85,.24,1) forwards;
-}
-#envelope-screen.opening .seal-rays{
-  animation:raysSpin 1s ease-out forwards;
-}
-#envelope-screen.opening .envelope-base{
-  animation:envFadeOut .9s ease-in .08s forwards;
-}
-
-@keyframes sealFlare{
-  0%{transform:scale(1.55);filter:brightness(1)}
-  35%{transform:scale(1.68);filter:brightness(1.85) drop-shadow(0 0 26px rgba(255,214,138,.95))}
-  100%{transform:scale(1.95);opacity:0;filter:brightness(2.6)}
-}
-@keyframes glowExpand{
-  0%{opacity:0;transform:translate(-50%,-50%) scale(.35)}
-  30%{opacity:1;transform:translate(-50%,-50%) scale(3)}
-  75%{opacity:.92;transform:translate(-50%,-50%) scale(10)}
-  100%{opacity:0;transform:translate(-50%,-50%) scale(17)}
-}
-@keyframes raysSpin{
-  0%{opacity:0;transform:translate(-50%,-50%) scale(.25) rotate(0deg)}
-  35%{opacity:.95;transform:translate(-50%,-50%) scale(3.6) rotate(28deg)}
-  100%{opacity:0;transform:translate(-50%,-50%) scale(12.5) rotate(68deg)}
-}
-@keyframes envFadeOut{
-  0%{opacity:1;transform:scale(1.55)}
-  60%{opacity:.75;transform:scale(1.64)}
-  100%{opacity:0;transform:scale(1.74)}
-}
-
 /* SITO */
 #site{display:none;position:relative;z-index:1}
-#site.visible{display:block;animation:siteFadeIn .65s ease forwards}
+#site.visible{display:block;animation:siteFadeIn .55s ease forwards}
 @keyframes siteFadeIn{
-  from{opacity:0;transform:translateY(14px)}
+  from{opacity:0;transform:translateY(10px)}
   to{opacity:1;transform:translateY(0)}
 }
 
 /* TRANSIZIONI PARTICOLARI TRA LE SEZIONI */
 .reveal{
   opacity:0;
-  transform:translateY(30px) scale(.985);
-  filter:blur(4px);
+  transform:translateY(24px) scale(.99);
   transition:
-    opacity .85s cubic-bezier(.22,.8,.25,1),
-    transform .95s cubic-bezier(.22,.8,.25,1),
-    filter .85s ease;
-  will-change:opacity,transform,filter;
+    opacity .75s cubic-bezier(.22,.8,.25,1),
+    transform .85s cubic-bezier(.22,.8,.25,1);
+  will-change:opacity,transform;
 }
-.reveal.reveal-left{
-  transform:translateX(-26px) translateY(16px);
-}
-.reveal.reveal-right{
-  transform:translateX(26px) translateY(16px);
-}
-.reveal.reveal-seal{
-  transform:scale(.92) translateY(20px);
-}
-.reveal.is-visible{
-  opacity:1;
-  transform:translate3d(0,0,0) scale(1);
-  filter:blur(0);
-}
+.reveal.reveal-left{transform:translateX(-22px) translateY(14px)}
+.reveal.reveal-right{transform:translateX(22px) translateY(14px)}
+.reveal.reveal-seal{transform:scale(.94) translateY(16px)}
+.reveal.is-visible{opacity:1;transform:translate3d(0,0,0) scale(1)}
 
 /* COPERTINA */
 .hero{
@@ -345,17 +263,8 @@ button,input,select,textarea{font:inherit}
   background:#fffaf7;
   box-shadow:0 10px 26px rgba(86,60,53,.12);
 }
-.map-embed{
-  display:block;
-  width:100%;
-  height:230px;
-  border:0;
-}
-.map-footer{
-  padding:12px 14px;
-  background:#faf3ef;
-  border-top:1px solid #e6d5cd;
-}
+.map-embed{display:block;width:100%;height:230px;border:0}
+.map-footer{padding:12px 14px;background:#faf3ef;border-top:1px solid #e6d5cd}
 .map-link{
   display:inline-block;padding:11px 24px;
   border:1px solid #9e7869;border-radius:2px;color:#563c35;
@@ -375,45 +284,19 @@ button,input,select,textarea{font:inherit}
 .info-item p{font-size:14px;line-height:1.75}
 
 /* UPLOAD FOTO & VIDEO -> DRIVE */
-.upload-box{
-  display:flex;
-  flex-direction:column;
-  gap:10px;
-  max-width:300px;
-  margin:14px auto 0;
-}
+.upload-box{display:flex;flex-direction:column;gap:10px;max-width:300px;margin:14px auto 0}
 .upload-guest-input{
-  width:100%;
-  padding:10px 12px;
-  border:1px solid #cbb1a6;
-  border-radius:2px;
-  background:#fffaf7;
-  color:#563e37;
-  font-size:13px;
+  width:100%;padding:10px 12px;border:1px solid #cbb1a6;border-radius:2px;
+  background:#fffaf7;color:#563e37;font-size:13px;
 }
 .upload-button{
-  display:inline-block;
-  width:100%;
-  padding:12px 20px;
-  border:1px solid #6e4b45;
-  border-radius:2px;
-  background:#6e4b45;
-  color:#fff8f4;
-  font-size:12px;
-  letter-spacing:2px;
-  text-transform:uppercase;
-  cursor:pointer;
-  transition:background .25s ease,opacity .25s ease;
+  display:inline-block;width:100%;padding:12px 20px;border:1px solid #6e4b45;border-radius:2px;
+  background:#6e4b45;color:#fff8f4;font-size:12px;letter-spacing:2px;text-transform:uppercase;
+  cursor:pointer;transition:background .25s ease,opacity .25s ease;
 }
 .upload-button:hover{background:#5a3c37}
 .upload-button:disabled{opacity:.6;cursor:wait}
-#upload-status{
-  margin-top:8px;
-  font-size:13px;
-  line-height:1.6;
-  color:#563e37;
-  min-height:18px;
-}
+#upload-status{margin-top:8px;font-size:13px;line-height:1.6;color:#563e37;min-height:18px}
 
 /* FORM RSVP */
 .rsvp-form{max-width:500px;margin:28px auto 0;text-align:left}
@@ -427,7 +310,6 @@ button,input,select,textarea{font:inherit}
   border-radius:2px;background:#fffaf7;color:#563e37;font-size:15px;
 }
 .rsvp-form textarea{min-height:92px;resize:vertical}
-.rsvp-form input:focus,.rsvp-form select:focus,.rsvp-form textarea:focus{outline:1px solid #8b6659}
 .submit-button{
   display:block;width:100%;padding:16px;border:0;border-radius:2px;
   background:#6e4b45;color:#fff8f4;font-size:12px;
@@ -452,14 +334,14 @@ footer p{font-size:12px;letter-spacing:3px;margin:8px 0}
     transition-duration:.01ms!important;
     scroll-behavior:auto!important;
   }
-  .reveal{opacity:1;transform:none;filter:none}
+  .reveal{opacity:1;transform:none}
 }
 </style>
 </head>
 
 <body>
 
-<!-- BUSTA RAVVICINATA CON BAGLIORE DORATO -->
+<!-- BUSTA RAVVICINATA -->
 <div id="envelope-screen" role="dialog" aria-label="Apertura invito">
   <img id="env-base" class="envelope-base" src="envelope-base-v2.png" alt="Corpo della busta">
   <div class="flap-tint" aria-hidden="true"></div>
@@ -470,7 +352,7 @@ footer p{font-size:12px;letter-spacing:3px;margin:8px 0}
   </div>
   <div class="seal-glow" aria-hidden="true"></div>
   <div class="seal-rays" aria-hidden="true"></div>
-  <button type="button" id="open-envelope-btn" class="envelope-hint">Tocca per aprire</button>
+  <button type="button" id="open-envelope-btn" class="envelope-hint" onclick="openInvitation()">Tocca per aprire</button>
 </div>
 
 <!-- INVITO -->
@@ -598,7 +480,6 @@ footer p{font-size:12px;letter-spacing:3px;margin:8px 0}
         </p>
 
         <form class="rsvp-form" id="rsvp-form">
-
           <div class="form-group">
             <label for="nome">Nome e cognome *</label>
             <input type="text" id="nome" name="nome" autocomplete="name" required>
@@ -713,14 +594,10 @@ let invitationOpened = false;
 
   function attachFallback(img, list, isBase){
     let idx = 0;
-    let loaded = false;
-
     img.addEventListener("load", function(){
-      loaded = true;
       img.style.display = "";
       if(isBase) screen.classList.remove("img-error");
     });
-
     img.addEventListener("error", function(){
       idx += 1;
       if(idx < list.length){
@@ -729,12 +606,6 @@ let invitationOpened = false;
         screen.classList.add("img-error");
       }
     });
-
-    setTimeout(function(){
-      if(!loaded && img.complete && img.naturalWidth === 0){
-        img.dispatchEvent(new Event("error"));
-      }
-    }, 1500);
   }
 
   attachFallback(base, candidates.base, true);
@@ -757,13 +628,162 @@ function initSectionTransitions(){
         observer.unobserve(entry.target);
       }
     });
-  }, {
-    threshold: 0.14,
-    rootMargin: "0px 0px -40px 0px"
-  });
+  }, { threshold: 0.12, rootMargin: "0px 0px -30px 0px" });
 
   items.forEach(function(el){ observer.observe(el); });
 }
 
 function openInvitation(){
-  if
+  if(invitationOpened) return;
+  invitationOpened = true;
+
+  const envelope = document.getElementById("envelope-screen");
+  const site = document.getElementById("site");
+  const btn = document.getElementById("open-envelope-btn");
+
+  if(btn) btn.textContent = "Apertura in corso...";
+  if(site){
+    site.style.display = "block";
+    site.classList.add("visible");
+    window.scrollTo(0,0);
+  }
+  initSectionTransitions();
+
+  if(envelope){
+    envelope.classList.add("opening");
+    setTimeout(function(){
+      if(envelope && envelope.parentNode){
+        envelope.parentNode.removeChild(envelope);
+      }
+    }, 460);
+  }
+}
+
+function updateCountdown(){
+  const weddingDate = new Date("2029-05-26T00:00:00+02:00").getTime();
+  const now = new Date().getTime();
+  const distance = weddingDate - now;
+
+  let days = "0", hours = "0", minutes = "0", seconds = "0";
+  if(distance > 0){
+    days = String(Math.floor(distance / (1000*60*60*24)));
+    hours = String(Math.floor((distance % (1000*60*60*24)) / (1000*60*60)));
+    minutes = String(Math.floor((distance % (1000*60*60)) / (1000*60)));
+    seconds = String(Math.floor((distance % (1000*60)) / 1000));
+  }
+
+  ["days","hours","minutes","seconds"].forEach(function(id, idx){
+    const val = [days,hours,minutes,seconds][idx];
+    const el = document.getElementById("hero-" + id);
+    if(el) el.textContent = val;
+  });
+}
+updateCountdown();
+setInterval(updateCountdown,1000);
+
+/* UPLOAD FOTO & VIDEO SU GOOGLE DRIVE (CARTELLA: matrimonio) */
+const UPLOAD_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbycy81M3Zv7r0yWNwSNnfHSqUpd6HQDQuZlirnwjD-1SM7VYhKr9sWgc5i2Y_EQlgKL/exec";
+const MAX_FILE_MB = 35;
+
+const uploadBtn = document.getElementById("upload-media-btn");
+const fileInput = document.getElementById("media-file-input");
+const guestInput = document.getElementById("upload-guest");
+const uploadStatus = document.getElementById("upload-status");
+
+uploadBtn.addEventListener("click", function(){
+  fileInput.click();
+});
+
+function fileToBase64(file){
+  return new Promise(function(resolve, reject){
+    const reader = new FileReader();
+    reader.onload = function(){
+      const result = String(reader.result || "");
+      resolve(result.split(",")[1] || "");
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+fileInput.addEventListener("change", async function(){
+  const files = Array.from(fileInput.files || []);
+  if(!files.length) return;
+
+  uploadBtn.disabled = true;
+  let uploadedCount = 0;
+
+  for(let i = 0; i < files.length; i++){
+    const file = files[i];
+    const sizeMb = file.size / (1024 * 1024);
+
+    if(sizeMb > MAX_FILE_MB){
+      uploadStatus.textContent = "File troppo grande (" + file.name + ", max " + MAX_FILE_MB + " MB).";
+      continue;
+    }
+
+    uploadStatus.textContent = "Caricamento " + (i + 1) + " di " + files.length + " (" + file.name + ")...";
+
+    try{
+      const base64 = await fileToBase64(file);
+      const payload = JSON.stringify({
+        name: file.name,
+        mimeType: file.type || "application/octet-stream",
+        base64: base64,
+        guest: (guestInput.value || "").trim()
+      });
+
+      await fetch(UPLOAD_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        body: payload
+      });
+
+      uploadedCount++;
+    }catch(err){
+      uploadStatus.textContent = "Errore durante il caricamento di " + file.name + ".";
+    }
+  }
+
+  if(uploadedCount > 0){
+    uploadStatus.textContent = "Caricati " + uploadedCount + " file nella cartella matrimonio su Drive. Grazie!";
+    fileInput.value = "";
+  }
+  uploadBtn.disabled = false;
+});
+
+const rsvpForm = document.getElementById("rsvp-form");
+
+rsvpForm.addEventListener("submit",function(event){
+  event.preventDefault();
+
+  const button = document.getElementById("submit-button");
+  const message = document.getElementById("rsvp-message");
+
+  button.disabled = true;
+  button.textContent = "Invio in corso...";
+  message.textContent = "";
+
+  const scriptURL = "https://script.google.com/macros/s/AKfycbxRA2WIbDoOl3sesgji6vTYvUwDF5fEyOYATtFB1KBNXoGnDiIcHfXV0-NYm1VAWghB/exec";
+
+  const formData = new FormData(rsvpForm);
+  const data = new URLSearchParams();
+  formData.forEach(function(value,key){ data.append(key,value); });
+
+  fetch(scriptURL,{ method:"POST", mode:"no-cors", body:data })
+    .then(function(){
+      message.textContent = "Grazie! La vostra risposta è stata inviata.";
+      rsvpForm.reset();
+      button.disabled = false;
+      button.textContent = "Invia la conferma";
+    })
+    .catch(function(){
+      message.textContent = "Si è verificato un problema. Riprova tra poco.";
+      button.disabled = false;
+      button.textContent = "Invia la conferma";
+    });
+});
+</script>
+
+</body>
+</html>
